@@ -49,8 +49,9 @@ export const featuredProjects: FeaturedProjectsContent = {
       meta: "Simulation",
       tags: ["SAP", "Process Design", "Finance"],
       href: "/en/projects/sap-e2e-simulation/",
-      coverTreatment: "diagram",
-      coverAlt: "Diagram-led card for SAP end-to-end process simulation",
+      coverImage: "/projects/sap-e2e-cover.png",
+      coverTreatment: "image",
+      coverAlt: "Cover visual for SAP end-to-end business process simulation",
     },
   ],
 };

@@ -14,8 +14,8 @@ export const metrics: MetricsContent = {
     {
       id: "global",
       label: "Global ERP delivery",
-      value: "Cross-regional SAP rollout support",
-      hint: "Australia · United States · Hong Kong · Thailand",
+      value: "SAP rollout across six business functions",
+      hint: "Sales · production · procurement · quality · warehousing · finance",
     },
     {
       id: "bridge",
@@ -30,16 +30,16 @@ export const metrics: MetricsContent = {
       hint: "Data Science minor · GPA 3.9 / 4.0 · transferred from UC Riverside",
     },
     {
-      id: "availability",
-      label: "Availability",
-      value: "Full-time from January 2027",
-      hint: "Open across locations",
+      id: "growth",
+      label: "Self-directed growth",
+      value: "Project contributor to workstream lead",
+      hint: "Indian-subsidiary walkthroughs · user training · UAT",
     },
     {
-      id: "focus",
-      label: "Priority focus",
-      value: "Management consulting · digital transformation · ERP / SAP",
-      hint: "Also experienced in technology consulting and data / AI products",
+      id: "analysis",
+      label: "Applied analytics",
+      value: "Economics and data science in business",
+      hint: "Training pricing · asset-data cleansing · finance–business modeling",
     },
   ],
 };

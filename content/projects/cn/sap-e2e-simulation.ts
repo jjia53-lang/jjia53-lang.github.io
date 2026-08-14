@@ -3,6 +3,8 @@ import type { ProjectCaseStudy } from "@/types/content";
 export const sapE2eSimulationCaseStudy: ProjectCaseStudy = {
   slug: "sap-e2e-simulation",
   title: "SAP 端到端业务仿真",
+  coverImage: "/projects/sap-e2e-cover.png",
+  coverAlt: "SAP 端到端业务流程仿真封面示意",
   overview:
     "以快消企业为案例，设计北京与上海双公司经营架构，并搭建采购、生产、销售、库存与财务结算的端到端流程。",
   businessContext: {

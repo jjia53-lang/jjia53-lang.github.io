@@ -4,7 +4,7 @@ export const profile: ProfileContent = {
   displayName: "Alfred Jia",
   passportGivenName: "JIA",
   passportFamilyName: "JIA",
-  positioning: "Management Consulting & Digital Transformation Candidate",
+  positioning: "Digital Transformation & SAP Consultant",
   priorityDirections: [
     "Management Consulting",
     "Digital Transformation Consulting",

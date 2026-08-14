@@ -32,7 +32,9 @@ export function HeroSection({ locale, hero, assets }: HeroSectionProps) {
         <div className="space-y-7">
           <div className="space-y-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-hero-cobalt">
-              {locale === "cn" ? "数字化转型 · 技术咨询" : "Digital Transformation"}
+              {locale === "cn"
+                ? "管理咨询 · 数字化转型 · SAP"
+                : "Management Consulting · Digital Transformation · SAP"}
             </p>
             <h1 className="max-w-xl text-[2.35rem] font-semibold leading-[1.12] tracking-tight text-hero-text sm:text-5xl lg:text-[3.35rem]">
               {hero.displayName}

@@ -49,8 +49,9 @@ export const featuredProjects: FeaturedProjectsContent = {
       meta: "仿真案例",
       tags: ["SAP", "流程设计", "财务"],
       href: "/cn/projects/sap-e2e-simulation/",
-      coverTreatment: "diagram",
-      coverAlt: "SAP 端到端流程仿真示意",
+      coverImage: "/projects/sap-e2e-cover.png",
+      coverTreatment: "image",
+      coverAlt: "SAP 端到端业务流程仿真封面示意",
     },
   ],
 };

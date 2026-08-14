@@ -2,9 +2,9 @@ import type { HeroContent } from "@/types/content";
 
 export const hero: HeroContent = {
   displayName: "Alfred Jia",
-  headline: "Management Consulting & Digital Transformation Candidate",
+  headline: "Digital Transformation & SAP Consultant",
   subheadline:
-    "Economics and data science foundation with experience in SAP S/4HANA transformation, global rollout, PMO governance, group finance, manufacturing cost, and enterprise AI workflows.",
+    "UW–Madison Economics B.S. candidate and Data Science minor with paid consulting experience across global SAP S/4HANA rollout and digital transformation. Worked across six business functions and synthesized 742 inputs into 20 management and digital initiatives.",
   projectsCta: {
     label: "View Selected Work",
     href: "#projects",
@@ -22,9 +22,9 @@ export const hero: HeroContent = {
   strengths: [
     "Business insight",
     "Structured thinking",
-    "Delivery focus",
+    "Project governance",
     "Cross-team alignment",
-    "Fast learner",
+    "Self-directed growth",
   ],
   evidence: [
     { id: "research", value: "742", label: "Research issues" },

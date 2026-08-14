@@ -2,9 +2,9 @@ import type { HeroContent } from "@/types/content";
 
 export const hero: HeroContent = {
   displayName: "贾嘉 Alfred",
-  headline: "管理咨询与数字化转型候选人",
+  headline: "数字化转型与 SAP 咨询顾问",
   subheadline:
-    "具备经济学与数据科学基础，以及 SAP S/4HANA 升级、全球 rollout、PMO 治理、集团财务与制造成本实践，能够把分散信息转化为管理议题、方案与行动闭环。",
+    "威斯康星大学麦迪逊分校经济学本科、数据科学辅修；以付费咨询项目经验支持 SAP S/4HANA 全球 rollout 与数智化规划，覆盖六大业务职能，并将 742 条业务输入提炼为 20 项管理提升与数字化专题。",
   projectsCta: {
     label: "查看项目经历",
     href: "#projects",
@@ -19,7 +19,7 @@ export const hero: HeroContent = {
     href: "/cn/contact/",
   },
   systemsCoreLabel: "企业系统数字化转型核心示意",
-  strengths: ["业务理解", "结构化分析", "项目推进", "跨团队协同", "快速学习"],
+  strengths: ["业务洞察", "结构化分析", "项目治理", "跨团队协同", "自驱成长"],
   evidence: [
     { id: "research", value: "742", label: "调研问题" },
     { id: "initiatives", value: "20", label: "转型专题" },

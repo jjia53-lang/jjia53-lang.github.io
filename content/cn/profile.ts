@@ -4,7 +4,7 @@ export const profile: ProfileContent = {
   displayName: "贾嘉 Alfred",
   passportGivenName: "JIA",
   passportFamilyName: "JIA",
-  positioning: "管理咨询与数字化转型候选人",
+  positioning: "数字化转型与 SAP 咨询顾问",
   priorityDirections: ["管理咨询", "数字化转型咨询", "ERP / SAP 咨询"],
   secondaryDirections: [
     "技术咨询",

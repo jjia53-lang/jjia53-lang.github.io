@@ -13,9 +13,9 @@ export const experience: ExperienceContent = {
   items: [
     {
       id: "eviden",
-      organization: "Eviden",
-      clientName: "Foshan Lighting",
-      role: "Independent Consultant · Management Consulting PMO",
+      organization: "Eviden (Atos Group), China",
+      clientName: "Foshan Electrical and Lighting (FSL)",
+      role: "Consultant (Freelance / Contract) · Management Consulting PMO",
       project: "SAP S/4HANA Upgrade & Digital Transformation Planning",
       period: "Jun 2026 — Present",
       location: "Foshan",
@@ -34,8 +34,8 @@ export const experience: ExperienceContent = {
     },
     {
       id: "tci",
-      organization: "TSI",
-      role: "Independent Consultant · Digital Rollout & SAP FICO",
+      organization: "TSI Group Co., Ltd.",
+      role: "Implementation Consultant (Freelance / Contract) · Digital Adoption & SAP FICO",
       project: "Global Digital Transformation Program",
       period: "Dec 2025 — May 2026",
       location: "Cross-regional remote",
@@ -52,8 +52,8 @@ export const experience: ExperienceContent = {
     },
     {
       id: "lenovo",
-      organization: "Lenovo",
-      role: "Independent Consultant · Finance Digitalization & SAP FICO",
+      organization: "Lenovo Group Limited",
+      role: "Implementation Consultant (Freelance / Contract) · Finance Digitalization & SAP FICO",
       project: "North America SAP S/4 Upgrade",
       period: "Jun 2025 — Sep 2025",
       location: "Beijing HQ",
@@ -69,7 +69,7 @@ export const experience: ExperienceContent = {
     },
     {
       id: "siemens",
-      organization: "Siemens Factory Automation Engineering Ltd.",
+      organization: "Siemens Factory Automation Engineering Co., Ltd.",
       role: "Design & Business Operations Intern",
       project: "Enterprise Expert Content Program",
       period: "Jun 2024 — Sep 2024",

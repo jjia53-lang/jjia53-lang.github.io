@@ -2,11 +2,11 @@ import type { AboutContent } from "@/types/content";
 
 export const about: AboutContent = {
   eyebrow: "About",
-  title: "Turning analysis into executable consulting delivery",
+  title: "From structured analysis to executable transformation",
   paragraphs: [
-    "I am pursuing opportunities in management consulting and digital transformation, with priority interest in management consulting, digital transformation consulting, and ERP / SAP consulting.",
-    "Economics and data science training give me a foundation in problem structuring and analysis; paid independent consulting engagements have taught me to translate that analysis into priorities, executive materials, process designs, and accountable delivery.",
-    "Alongside university study, I independently developed capabilities in SAP FICO, Group Reporting, and MDG, applying them in manufacturing finance, operations, and systems-transformation work while exploring enterprise AI knowledge products.",
+    "I focus on management consulting, digital transformation, and ERP / SAP consulting, applying economics and analytics to enterprise systems, processes, and management questions.",
+    "At UW–Madison, where I am pursuing a B.S. in Economics with a Data Science minor, I have applied industrial economics and analytics to professional-training pricing, group asset-data cleansing, and finance–business integration models, then used TOGAF to turn findings into priorities and actions.",
+    "Across Siemens, Lenovo, TSI, and Foshan Lighting engagements, I have supported global SAP S/4HANA rollout and digital planning spanning sales, production, procurement, quality, warehousing, and finance. I self-taught FICO, MM, Group Reporting, and MDG and progressed from project contributor to workstream lead.",
   ],
   portraitLabel: "Portrait",
   portraitComingSoon: "Coming soon",

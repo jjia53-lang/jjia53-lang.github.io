@@ -14,8 +14,8 @@ export const metrics: MetricsContent = {
     {
       id: "global",
       label: "全球 ERP 经验",
-      value: "跨区域 SAP Rollout 交付",
-      hint: "覆盖澳大利亚、美国、香港与泰国",
+      value: "六大业务职能 SAP Rollout",
+      hint: "销售 · 生产 · 采购 · 质检 · 仓储 · 财务",
     },
     {
       id: "bridge",
@@ -30,16 +30,16 @@ export const metrics: MetricsContent = {
       hint: "Data Science 辅修 · GPA 3.9 / 4.0 · UCR 转学经历",
     },
     {
-      id: "availability",
-      label: "入职时间",
-      value: "2027 年 1 月起全职",
-      hint: "工作城市不限",
+      id: "growth",
+      label: "自驱成长",
+      value: "从项目贡献者到模块负责人",
+      hint: "支持印度子公司流程讲解 · 用户培训 · UAT",
     },
     {
-      id: "focus",
-      label: "优先方向",
-      value: "管理咨询 · 数字化转型 · ERP / SAP",
-      hint: "兼具技术咨询与数据 / AI 产品实践",
+      id: "analysis",
+      label: "分析实践",
+      value: "经济学与数据科学的业务应用",
+      hint: "职业培训定价 · 资产数据清理 · 业财融合建模",
     },
   ],
 };

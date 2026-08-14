@@ -3,6 +3,8 @@ import type { ProjectCaseStudy } from "@/types/content";
 export const sapE2eSimulationCaseStudy: ProjectCaseStudy = {
   slug: "sap-e2e-simulation",
   title: "SAP End-to-End Business Simulation",
+  coverImage: "/projects/sap-e2e-cover.png",
+  coverAlt: "Cover visual for SAP end-to-end business process simulation",
   overview:
     "FMCG case study designing a dual-entity operating model in Beijing and Shanghai with end-to-end procurement, production, sales, inventory, and finance flows.",
   businessContext: {
