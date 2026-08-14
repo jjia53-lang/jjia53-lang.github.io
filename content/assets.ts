@@ -6,7 +6,7 @@ import type { MediaAssets } from "@/types/content";
  * Keep `null` / `[]` until then — UI must not render broken links.
  */
 export const mediaAssets: MediaAssets = {
-  professionalHeadshot: null,
+  professionalHeadshot: "/images/alfred-jia-professional-headshot.jpeg",
   chineseResumePdf: "/resume/Alfred_Jia_Management_Consulting_Resume_CN.pdf",
   englishResumePdf: "/resume/Alfred_Jia_Management_Consulting_Resume_EN.pdf",
   wechatQrCode: null,
