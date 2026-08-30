@@ -18,6 +18,7 @@ export function HomePageContent({ content }: HomePageContentProps) {
         locale={content.locale}
         hero={content.hero}
         assets={content.assets}
+        linkedinUrl={content.profile.contact.linkedin}
       />
       <div className="container-site">
         <AboutSection

@@ -8,9 +8,15 @@ type HeroSectionProps = {
   locale: Locale;
   hero: HeroContent;
   assets: MediaAssets;
+  linkedinUrl: string;
 };
 
-export function HeroSection({ locale, hero, assets }: HeroSectionProps) {
+export function HeroSection({
+  locale,
+  hero,
+  assets,
+  linkedinUrl,
+}: HeroSectionProps) {
   const resumePdf = getResumePdf(locale, assets);
   const evidence = hero.evidence ?? [];
 
@@ -80,6 +86,20 @@ export function HeroSection({ locale, hero, assets }: HeroSectionProps) {
             >
               {hero.projectsCta.label}
             </Button>
+
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center px-1 text-sm font-medium text-hero-muted transition-site hover:text-hero-cyan"
+              aria-label={
+                locale === "cn"
+                  ? "在新窗口打开 Alfred Jia 的 LinkedIn"
+                  : "Open Alfred Jia's LinkedIn in a new window"
+              }
+            >
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
           </div>
 
           {evidence.length > 0 ? (
