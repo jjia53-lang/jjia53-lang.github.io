@@ -4,19 +4,16 @@ export const hero: HeroContent = {
   displayName: "Alfred Jia",
   headline: "Digital Transformation & SAP Consultant",
   subheadline:
-    "UW–Madison Economics B.S. candidate and Data Science minor with paid consulting experience across global SAP S/4HANA rollout and digital transformation. Worked across six business functions and synthesized 742 inputs into 20 management and digital initiatives.",
+    "I connect business, systems, and delivery through structured analysis—supporting global SAP S/4HANA rollouts, digital transformation planning, and enterprise AI knowledge workflows.",
+  availability: "Graduating Dec 2026 · Available Jan 2027 · F-1 OPT eligible",
   projectsCta: {
-    label: "View Selected Work",
+    label: "View Case Studies",
     href: "#projects",
   },
   resumeCta: {
-    label: "Download English Resume (PDF)",
+    label: "Download Resume",
     comingSoonLabel: "Coming Soon",
     showWhenUnavailable: "coming-soon",
-  },
-  contactCta: {
-    label: "Contact",
-    href: "/en/contact/",
   },
   systemsCoreLabel: "Abstract enterprise systems transformation core",
   strengths: [
@@ -27,8 +24,8 @@ export const hero: HeroContent = {
     "Self-directed growth",
   ],
   evidence: [
-    { id: "research", value: "742", label: "Research issues" },
-    { id: "initiatives", value: "20", label: "Transformation topics" },
-    { id: "requirements", value: "56", label: "GR / MDG needs" },
+    { id: "research", value: "742", label: "Interview findings" },
+    { id: "initiatives", value: "20", label: "Transformation initiatives" },
+    { id: "requirements", value: "56", label: "Finance / costing needs" },
   ],
 };

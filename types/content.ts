@@ -68,9 +68,9 @@ export type HeroContent = {
   displayName: string;
   headline: string;
   subheadline: string;
+  availability: string;
   projectsCta: HeroCta;
   resumeCta: HeroResumeCta;
-  contactCta: HeroCta;
   /** Small evidence metrics shown in the midnight hero */
   evidence?: HeroEvidenceMetric[];
   /** Aria label for the interactive systems core */

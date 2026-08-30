@@ -1,7 +1,6 @@
 import type { SiteContent } from "@/types/content";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
-import { SnapshotSection } from "@/components/sections/SnapshotSection";
 import { EducationSection } from "@/components/sections/EducationSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { FeaturedProjectsSection } from "@/components/sections/FeaturedProjectsSection";
@@ -28,7 +27,6 @@ export function HomePageContent({ content }: HomePageContentProps) {
           capabilities={content.capabilities}
           assets={content.assets}
         />
-        <SnapshotSection metrics={content.metrics} />
         <EducationSection education={content.education} />
         <ExperienceSection experience={content.experience} variant="homepage" />
         <FeaturedProjectsSection featuredProjects={content.featuredProjects} />

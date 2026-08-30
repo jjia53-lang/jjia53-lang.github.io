@@ -93,6 +93,7 @@ export function Header({ content, heroAtTop = false }: HeaderProps) {
             <Button
               href={resumePdf}
               download
+              prefetch={false}
               size="sm"
               variant="primary"
               className={
@@ -141,7 +142,13 @@ export function Header({ content, heroAtTop = false }: HeaderProps) {
             <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
               <LanguageSwitcher locale={locale} onNavigate={closeMenu} />
               {resumePdf ? (
-                <Button href={resumePdf} download size="sm" onClick={closeMenu}>
+                <Button
+                  href={resumePdf}
+                  download
+                  prefetch={false}
+                  size="sm"
+                  onClick={closeMenu}
+                >
                   {navigation.resumeLabel}
                 </Button>
               ) : null}

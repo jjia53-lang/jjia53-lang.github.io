@@ -29,12 +29,12 @@ export function HeroSection({ locale, hero, assets }: HeroSectionProps) {
       />
 
       <div className="container-site relative grid min-h-[min(92vh,820px)] items-center gap-10 py-24 sm:py-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-32">
-        <div className="space-y-7">
+        <div className="space-y-6">
           <div className="space-y-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-hero-cobalt">
               {locale === "cn"
-                ? "管理咨询 · 数字化转型 · SAP"
-                : "Management Consulting · Digital Transformation · SAP"}
+                ? "业务 × 系统 × 交付"
+                : "Business × Systems × Delivery"}
             </p>
             <h1 className="max-w-xl text-[2.35rem] font-semibold leading-[1.12] tracking-tight text-hero-text sm:text-5xl lg:text-[3.35rem]">
               {hero.displayName}
@@ -48,20 +48,18 @@ export function HeroSection({ locale, hero, assets }: HeroSectionProps) {
             {hero.subheadline}
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-1">
-            <Button
-              href={hero.projectsCta.href}
-              className="border-transparent bg-hero-cobalt text-hero-text hover:bg-[#4a72ef] active:bg-[#3d63d8]"
-            >
-              {hero.projectsCta.label}
-            </Button>
+          <p className="inline-flex max-w-full items-center rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 font-mono text-[11px] leading-relaxed tracking-[0.08em] text-hero-text sm:text-xs">
+            <span className="mr-2 h-1.5 w-1.5 shrink-0 rounded-full bg-hero-cyan" aria-hidden="true" />
+            {hero.availability}
+          </p>
 
+          <div className="flex flex-wrap gap-3 pt-1">
             {resumePdf ? (
               <Button
                 href={resumePdf}
                 download
-                variant="secondary"
-                className="border-white/20 bg-transparent text-hero-text hover:border-white/35 hover:bg-white/5"
+                prefetch={false}
+                className="border-transparent bg-hero-cobalt text-hero-text hover:bg-[#4a72ef] active:bg-[#3d63d8]"
               >
                 {hero.resumeCta.label}
               </Button>
@@ -76,24 +74,24 @@ export function HeroSection({ locale, hero, assets }: HeroSectionProps) {
             ) : null}
 
             <Button
-              href={hero.contactCta.href}
-              variant="ghost"
-              className="text-hero-muted hover:bg-white/5 hover:text-hero-text"
+              href={hero.projectsCta.href}
+              variant="secondary"
+              className="border-white/20 bg-transparent text-hero-text hover:border-white/35 hover:bg-white/5"
             >
-              {hero.contactCta.label}
+              {hero.projectsCta.label}
             </Button>
           </div>
 
           {evidence.length > 0 ? (
-            <dl className="grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
+            <dl className="grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:gap-5">
               {evidence.map((item) => (
                 <div key={item.id}>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-hero-muted">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-1 text-2xl font-semibold tracking-tight text-hero-text sm:text-3xl">
+                  <dd className="text-2xl font-semibold tracking-tight text-hero-text sm:text-3xl">
                     {item.value}
                   </dd>
+                  <dt className="mt-1 max-w-[9rem] font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-hero-muted sm:text-[10px] sm:tracking-[0.16em]">
+                    {item.label}
+                  </dt>
                 </div>
               ))}
             </dl>
