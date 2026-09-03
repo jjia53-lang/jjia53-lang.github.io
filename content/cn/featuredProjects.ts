@@ -13,7 +13,7 @@ export const featuredProjects: FeaturedProjectsContent = {
       slug: "sap-s4hana",
       title: "佛山照明 SAP S/4HANA 升级与数智化规划",
       description:
-        "以 TOGAF 4A 梳理 742 条调研问题，形成 20 项管理与数字化专题，并以 PMO 治理推动跨团队交付。",
+        "参与将 701 条蓝图需求结构化并沉淀为 23 项高价值场景，以 PMO 治理支持跨团队评审与跟进。",
       meta: "咨询案例",
       tags: [
         "TOGAF 4A",
@@ -31,7 +31,7 @@ export const featuredProjects: FeaturedProjectsContent = {
       slug: "jimu-claw",
       title: "JIMU Claw / 积木 Claw",
       description:
-        "面向 ERP 培训与咨询的知识治理、流程问答与 NL2SQL 原型，覆盖 RAG、数据查询及结果校验（开发中）。",
+        "个人 AI 产品原型：验证 RAG 与 NL2SQL 两条路径，以 3 个控制点约束上下文、提示词与输出（开发中）。",
       meta: "产品",
       status: "开发中",
       tags: ["RAG", "NL2SQL", "知识治理"],

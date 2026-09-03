@@ -9,7 +9,7 @@ export const metrics: MetricsContent = {
       id: "sap",
       label: "SAP 转型交付",
       value: "佛山照明 S/4HANA 升级与数智化规划",
-      hint: "742 条调研问题 · 20 项专题 · 56 项 GR / MDG 需求",
+      hint: "701 条蓝图需求 · 23 项高价值场景 · 4 个 TOGAF 架构域",
     },
     {
       id: "global",

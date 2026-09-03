@@ -9,7 +9,7 @@ export const metrics: MetricsContent = {
       id: "sap",
       label: "SAP transformation",
       value: "S/4HANA upgrade and digital planning for Foshan Lighting",
-      hint: "742 research issues · 20 topics · 56 GR / MDG requirements",
+      hint: "701 blueprint requirements · 23 high-value scenarios · 4 TOGAF domains",
     },
     {
       id: "global",

@@ -26,8 +26,8 @@ export const experience: ExperienceContent = {
       highlights: [
         "Used a ROCI (Responsible–Owner–Consulted–Informed) matrix to clarify decision rights and ownership, supported by Gantt, issue, requirement, and deliverable trackers covering dependencies, deadlines, and risks.",
         "Organized daily reviews and supported weekly program-director and biweekly client-management communication, translating status and decisions into executive-ready materials.",
-        "Applied a TOGAF 4A lens to map 742 research issues across business, data, application, and technology architecture, prioritizing them into 20 management-improvement and digital-transformation topics.",
-        "Applied Clean Core principles to seven functional process areas and MES / WMS / PLM integration needs; independently learned Group Reporting and MDG and helped resolve 56 related requirements.",
+        "Applied a TOGAF 4A lens to support mapping 701 blueprint requirements across business, data, application, and technology architecture, contributing to deduplication, review, traceability, and 23 high-value scenarios.",
+        "Applied Clean Core principles to support analysis of core processes and MES / WMS / PLM integration needs.",
         "Researched Migration Cockpit, MDG DQM / Consolidation, Rule Mining, and controlled text classification; created a project AI usage SOP and local knowledge base for terminology and transcript validation.",
       ],
       tags: ["PMO", "TOGAF 4A", "SAP S/4HANA", "Clean Core", "Group Reporting", "MDG"],

@@ -7,7 +7,44 @@ export const jimuClawCaseStudy: ProjectCaseStudy = {
   coverImage: "/projects/jimu-claw-cover.png",
   coverAlt: "Cover visual for JIMU Claw enterprise AI knowledge product",
   overview:
-    "A knowledge-governance and natural-language data prototype for ERP training and consulting, focused on scenario retrieval, process Q&A, data Q&A, and controlled AI workflows from context input through result validation.",
+    "A self-initiated AI product prototype for ERP training and consulting knowledge, testing two paths—RAG and NL2SQL—with control built into the workflow.",
+  readingTime: "About 70 seconds",
+  context: {
+    title: "Context",
+    body:
+      "ERP knowledge is fragmented across SOPs, policies, permissions, module references, test assets, and project documents. Search misses business meaning, while generic model answers often lack source and result checks.",
+  },
+  role: {
+    title: "Role",
+    body:
+      "Sole initiator and prototype designer, responsible for problem framing, tool selection, workflow assembly, and validation design. There is no client sponsor, delivery team, or production-operations scope.",
+  },
+  action: {
+    title: "Action",
+    items: [
+      "Built RAG retrieval and process-Q&A paths with Dify and WeKnora.",
+      "Explored NL2SQL with DB-GPT, SQLite, and Cursor from language parsing through query and explanation.",
+      "Defined three controls—context, prompt, and output validation—and cross-checked flows with Coze and Codex.",
+    ],
+  },
+  result: {
+    title: "Result",
+    items: [
+      "Produced a two-path prototype framework and a three-stage output-control SOP.",
+      "This remains an in-development prototype: no production deployment, real-user adoption, accuracy benchmark, time savings, or commercial impact is claimed.",
+    ],
+  },
+  evidence: {
+    title: "Evidence",
+    items: [
+      "2 prototype paths — RAG knowledge/process Q&A and NL2SQL data Q&A.",
+      "3 control points — context, prompt, and output validation.",
+      "6 knowledge-object types — SOPs, policies, permissions, module knowledge, test assets, and project documents.",
+      "7 tools evaluated — Dify, WeKnora, DB-GPT, SQLite, Cursor, Coze, and Codex.",
+    ],
+  },
+  personalBoundary:
+    "Personal boundary: This is an individual learning and product-exploration project. The evidence shows prototype scope and validation work—not enterprise deployment, model training, production reliability, or realized business impact.",
   positioning:
     "Knowledge governance, process Q&A, and NL2SQL for ERP training and consulting.",
   myRole: {
@@ -47,7 +84,13 @@ export const jimuClawCaseStudy: ProjectCaseStudy = {
     ],
   },
   confidentialityNotice:
-    "This is a personal exploration project. It presents direction and capability structure only, with no client confidential data.",
+    "Confidentiality: Validation uses public, synthetic, or sanitized samples only. No client production systems, documents, business data, credentials, permissions, or configurations are uploaded; future demo assets require de-identification and manual review.",
+  stats: [
+    { label: "Prototype paths", value: "2" },
+    { label: "Control points", value: "3" },
+    { label: "Knowledge objects", value: "6" },
+    { label: "Tools evaluated", value: "7" },
+  ],
   demoUrl: null,
   githubUrl: null,
   demoLabel: "Live demo",

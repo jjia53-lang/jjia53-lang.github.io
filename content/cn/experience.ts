@@ -25,8 +25,8 @@ export const experience: ExperienceContent = {
       highlights: [
         "使用 ROCI（Responsible–Owner–Consulted–Informed）矩阵明确决策权与责任边界，并维护甘特图、Issue、需求和交付物台账，形成覆盖依赖、期限与风险的闭环。",
         "组织每日复盘并支持周度项目总监、双周客户管理层沟通，将进度、风险、待决策事项与下一步计划提炼为管理层材料。",
-        "借鉴 TOGAF 4A，将 742 条调研问题映射至业务、数据、应用与技术架构，按重要性和紧迫性排序并提炼 20 项管理提升与数字化专题。",
-        "以 Clean Core 为约束，梳理 7 大职能流程及 MES / WMS / PLM 集成需求；自学 Group Reporting 与 MDG，并推动解决 56 项相关需求。",
+        "借鉴 TOGAF 4A，参与将 701 条蓝图需求映射至业务、数据、应用与技术架构，支持去重、评审与溯源，并沉淀 23 项高价值场景。",
+        "以 Clean Core 为约束，支持梳理核心业务流程及 MES / WMS / PLM 集成需求。",
         "研究 Migration Cockpit、MDG DQM / Consolidation、Rule Mining 与受控文本分类，形成项目 AI 使用 SOP，并搭建本地知识库校验术语、语义及人员识别。",
       ],
       tags: ["PMO", "TOGAF 4A", "SAP S/4HANA", "Clean Core", "Group Reporting", "MDG"],

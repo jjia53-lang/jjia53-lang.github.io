@@ -184,6 +184,14 @@ export type ProjectCaseStudy = {
   deliverables?: ProjectCaseStudySection;
   capabilitiesDemonstrated?: ProjectCaseStudySection;
   confidentialityNotice: string;
+  /** Recruiter-friendly C-R-A-R-E structure for a sub-90-second read. */
+  readingTime?: string;
+  context?: ProjectCaseStudySection;
+  role?: ProjectCaseStudySection;
+  action?: ProjectCaseStudySection;
+  result?: ProjectCaseStudySection;
+  evidence?: ProjectCaseStudySection;
+  personalBoundary?: string;
   /** Structured metrics for SAP project */
   stats?: Array<{ label: string; value: string }>;
   deliverableImages?: ProjectDeliverableImage[];

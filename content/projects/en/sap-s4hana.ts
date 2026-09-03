@@ -6,7 +6,43 @@ export const sapS4hanaCaseStudy: ProjectCaseStudy = {
   coverImage: "/projects/sap-transformation-cover.png",
   coverAlt: "Cover visual for SAP S/4HANA digital transformation case",
   overview:
-    "Served as a Management Consulting PMO on Foshan Lighting's SAP S/4HANA upgrade and digital planning engagement, supporting delivery through governance, enterprise-architecture analysis, and cross-team coordination.",
+    "Served as a management consulting PMO on an SAP S/4HANA upgrade and digital roadmap, helping turn enterprise-wide requirements into traceable, reviewable, phased scenarios.",
+  readingTime: "About 75 seconds",
+  context: {
+    title: "Context",
+    body:
+      "During blueprint planning, requirements arrived from multiple business and technology teams and changed across versions. The engagement needed one traceable view for consolidation, prioritization, and management review.",
+  },
+  role: {
+    title: "Role",
+    body:
+      "Management consulting PMO. I owned governance cadence, trackers, and review inputs while supporting workstream leads. I was not the final business-solution decision maker and do not attribute the engagement's total output to myself.",
+  },
+  action: {
+    title: "Action",
+    items: [
+      "Maintained requirement, risk, deliverable, and action logs with owners, dependencies, deadlines, and version changes.",
+      "Supported structuring and traceability across TOGAF's business, data, application, and technology domains.",
+      "Turned review discussions into explicit owners, decisions, and next steps for follow-through.",
+    ],
+  },
+  result: {
+    title: "Result",
+    items: [
+      "At blueprint review, the team consolidated 701 accumulated requirements into 23 high-value scenarios for phased planning.",
+      "I maintained the shared governance view that supported owner follow-through; I do not claim to have originated every requirement or designed every scenario.",
+    ],
+  },
+  evidence: {
+    title: "Evidence",
+    items: [
+      "720 requirements — the July 31, 2026 V5 stage snapshot.",
+      "701 → 23 — the August 27, 2026 post-deduplication blueprint-review scope and high-value scenarios.",
+      "4 architecture domains — business, data, application, and technology.",
+    ],
+  },
+  personalBoundary:
+    "Personal boundary: I owned PMO governance, structuring support, version control, and review follow-through. The 701 requirements and 23 scenarios were cumulative team outputs; scope and solution decisions were shared by the client and workstream leads.",
   businessContext: {
     title: "Business Context",
     body:
@@ -15,27 +51,23 @@ export const sapS4hanaCaseStudy: ProjectCaseStudy = {
   myRole: {
     title: "My Role",
     body:
-      "Management Consulting PMO supporting a team of approximately 12, connecting seven client functions and coordinating eight SAP functional and management consultants across governance, issue closure, and executive communication.",
+      "Management consulting PMO responsible for governance cadence, shared trackers, review inputs, and action follow-through while supporting workstream leads.",
   },
   keyActivities: {
     title: "Key Activities",
     items: [
       "Established a ROCI (Responsible–Owner–Consulted–Informed) model and maintained closed-loop plans for issues, requirements, deliverables, dependencies, deadlines, and risks.",
       "Ran daily reviews, weekly director updates, and biweekly management communications covering status, risks, decisions, and next steps.",
-      "Used TOGAF 4A to map 742 research issues across business, data, application, and technology architecture, consolidating them into 20 prioritized management and digital themes.",
-      "Applied Clean Core thinking with seven client functions to analyze SAP boundaries and integrations with MES, WMS, PLM, and other surrounding systems.",
-      "Self-studied Group Reporting and MDG to help close 56 related requirements, while exploring Migration Cockpit, MDG DQM / Consolidation, Rule Mining, and controlled text classification as AI-assisted workflows.",
+      "Supported structuring 701 blueprint requirements across TOGAF's four domains, contributing to deduplication, prioritization, traceability, and 23 high-value scenarios.",
+      "Applied Clean Core thinking to support analysis of SAP boundaries and integrations with MES, WMS, PLM, and surrounding systems.",
     ],
   },
   quantifiedOutcomes: {
     title: "Quantified Outcomes",
     items: [
-      "742 research issues mapped and consolidated",
-      "20 management and digital themes prioritized",
-      "7 client functions aligned through the governance model",
-      "56 Group Reporting / MDG requirements supported to closure",
-      "8 functional and consulting workstreams coordinated",
-      "~12-person project team supported",
+      "701 blueprint requirements included in the structured review scope",
+      "23 high-value scenarios created as phased-planning inputs",
+      "4 TOGAF domains used for classification and traceability",
     ],
   },
   deliverables: {
@@ -62,14 +94,12 @@ export const sapS4hanaCaseStudy: ProjectCaseStudy = {
     ],
   },
   confidentialityNotice:
-    "This case study presents only my scope of work, methods, and sanitized deliverables. It does not disclose confidential client data, system configurations, internal financial information, or unauthorized project materials.",
+    "Confidentiality: Only sanitized aggregate counts, methods, and role boundaries are public. Requirement details, names, configurations, operating data, screenshots, files, and internal links are withheld; source evidence remains private.",
   stats: [
-    { label: "Research issues", value: "742" },
-    { label: "Priority themes", value: "20" },
-    { label: "Client functions", value: "7" },
-    { label: "GR / MDG items", value: "56" },
-    { label: "Workstreams", value: "8" },
-    { label: "Team size", value: "~12" },
+    { label: "Blueprint requirements", value: "701" },
+    { label: "High-value scenarios", value: "23" },
+    { label: "TOGAF domains", value: "4" },
+    { label: "V5 stage snapshot", value: "720" },
   ],
   deliverableImages: [
     {

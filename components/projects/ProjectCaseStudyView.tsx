@@ -21,6 +21,14 @@ export function ProjectCaseStudyView({
   const githubUrl = optionalUrl(caseStudy.githubUrl);
   const deliverableImages =
     caseStudy.deliverableImages?.filter((image) => hasAsset(image.src)) ?? [];
+  const structuredSections = [
+    caseStudy.context,
+    caseStudy.role,
+    caseStudy.action,
+    caseStudy.result,
+    caseStudy.evidence,
+  ];
+  const hasStructuredCase = structuredSections.every(Boolean);
 
   return (
     <article className="space-y-10 sm:space-y-12">
@@ -58,9 +66,16 @@ export function ProjectCaseStudyView({
         ) : null}
 
         <div className="max-w-4xl space-y-4">
-          {caseStudy.status ? (
-            <div>
+          {caseStudy.status || caseStudy.readingTime ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {caseStudy.status ? (
               <Tag tone="accent">{caseStudy.status}</Tag>
+              ) : null}
+              {caseStudy.readingTime ? (
+                <span className="rounded-full border border-border px-3 py-1 text-xs text-foreground-muted">
+                  {caseStudy.readingTime}
+                </span>
+              ) : null}
             </div>
           ) : null}
           <h1 className="text-3xl font-semibold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-5xl">
@@ -103,79 +118,38 @@ export function ProjectCaseStudyView({
         </section>
       ) : null}
 
-      {caseStudy.businessContext ? (
-        <CaseStudyBlock section={caseStudy.businessContext} />
-      ) : null}
-
-      {caseStudy.myRole ? <CaseStudyBlock section={caseStudy.myRole} /> : null}
-
-      {caseStudy.positioning ? (
-        <section className="space-y-2">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-foreground-muted">
-            {caseStudy.myRole?.title ?? "Positioning"}
-          </h2>
-          <p className="text-sm leading-relaxed text-foreground-secondary">
-            {caseStudy.positioning}
-          </p>
-        </section>
-      ) : null}
-
-      {caseStudy.keyActivities ? <CaseStudyBlock section={caseStudy.keyActivities} /> : null}
-
-      {caseStudy.coreFeatures && caseStudy.coreFeatures.length > 0 ? (
-        <section className="space-y-3">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-foreground-muted">
-            {caseStudy.keyActivities?.title ?? "Core features"}
-          </h2>
-          <ul className="space-y-2">
-            {caseStudy.coreFeatures.map((feature) => (
-              <li
-                key={feature}
-                className="flex gap-2 text-sm leading-relaxed text-foreground-secondary"
+      {hasStructuredCase ? (
+        <section className="grid gap-4 md:grid-cols-2" aria-label="Context, Role, Action, Result, Evidence">
+          {structuredSections.map((section, index) =>
+            section ? (
+              <div
+                key={section.title}
+                className={`rounded-xl border p-5 sm:p-6 ${
+                  index === 4
+                    ? "border-accent/40 bg-accent/5 md:col-span-2"
+                    : "border-border bg-background-muted/35"
+                }`}
               >
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
+                <div className="mb-3 flex items-center gap-3">
+                  <span className="font-mono text-xs text-accent">0{index + 1}</span>
+                  <h2 className="text-sm font-semibold tracking-[0.04em] text-foreground">
+                    {section.title}
+                  </h2>
+                </div>
+                <CaseStudyContent section={section} />
+              </div>
+            ) : null,
+          )}
         </section>
-      ) : null}
-
-      {caseStudy.technologies && caseStudy.technologies.length > 0 ? (
-        <section className="space-y-3">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-foreground-muted">
-            Technologies
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {caseStudy.technologies.map((tech) => (
-              <li key={tech}>
-                <Tag>{tech}</Tag>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {caseStudy.quantifiedOutcomes ? (
-        <CaseStudyBlock section={caseStudy.quantifiedOutcomes} />
-      ) : null}
-
-      {caseStudy.deliverables ? <CaseStudyBlock section={caseStudy.deliverables} /> : null}
-
-      {caseStudy.capabilitiesDemonstrated ? (
-        <section className="space-y-3">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-foreground-muted">
-            {caseStudy.capabilitiesDemonstrated.title}
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {caseStudy.capabilitiesDemonstrated.items?.map((cap) => (
-              <li key={cap}>
-                <Tag tone="primary">{cap}</Tag>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      ) : (
+        <>
+          {caseStudy.businessContext ? <CaseStudyBlock section={caseStudy.businessContext} /> : null}
+          {caseStudy.myRole ? <CaseStudyBlock section={caseStudy.myRole} /> : null}
+          {caseStudy.keyActivities ? <CaseStudyBlock section={caseStudy.keyActivities} /> : null}
+          {caseStudy.quantifiedOutcomes ? <CaseStudyBlock section={caseStudy.quantifiedOutcomes} /> : null}
+          {caseStudy.deliverables ? <CaseStudyBlock section={caseStudy.deliverables} /> : null}
+        </>
+      )}
 
       {deliverableImages.length > 0 ? (
         <section className="space-y-4">
@@ -190,8 +164,15 @@ export function ProjectCaseStudyView({
         </section>
       ) : null}
 
-      <aside className="rounded-lg border border-border bg-background-muted/50 p-4 text-sm leading-relaxed text-foreground-secondary sm:p-5">
-        {caseStudy.confidentialityNotice}
+      <aside className="grid gap-3 md:grid-cols-2">
+        {caseStudy.personalBoundary ? (
+          <p className="rounded-lg border border-border bg-background-muted/50 p-4 text-sm leading-relaxed text-foreground-secondary sm:p-5">
+            {caseStudy.personalBoundary}
+          </p>
+        ) : null}
+        <p className="rounded-lg border border-border bg-background-muted/50 p-4 text-sm leading-relaxed text-foreground-secondary sm:p-5">
+          {caseStudy.confidentialityNotice}
+        </p>
       </aside>
     </article>
   );
@@ -224,6 +205,30 @@ function CaseStudyBlock({
         </ul>
       ) : null}
     </section>
+  );
+}
+
+function CaseStudyContent({
+  section,
+}: {
+  section: { body?: string; items?: string[] };
+}) {
+  return (
+    <>
+      {section.body ? (
+        <p className="text-sm leading-relaxed text-foreground-secondary">{section.body}</p>
+      ) : null}
+      {section.items && section.items.length > 0 ? (
+        <ul className="space-y-2.5">
+          {section.items.map((item) => (
+            <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-foreground-secondary">
+              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </>
   );
 }
 

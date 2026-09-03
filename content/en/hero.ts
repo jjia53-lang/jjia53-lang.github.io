@@ -24,8 +24,8 @@ export const hero: HeroContent = {
     "Self-directed growth",
   ],
   evidence: [
-    { id: "research", value: "742", label: "Interview findings" },
-    { id: "initiatives", value: "20", label: "Transformation initiatives" },
-    { id: "requirements", value: "56", label: "Finance / costing needs" },
+    { id: "research", value: "701", label: "Blueprint requirements" },
+    { id: "initiatives", value: "23", label: "High-value scenarios" },
+    { id: "requirements", value: "4", label: "TOGAF domains" },
   ],
 };

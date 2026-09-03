@@ -13,7 +13,7 @@ export const featuredProjects: FeaturedProjectsContent = {
       slug: "sap-s4hana",
       title: "Foshan Lighting SAP S/4HANA Upgrade & Digital Planning",
       description:
-        "Structured 742 research issues through TOGAF 4A into 20 management and digital themes, with PMO governance across the engagement.",
+        "Supported structuring 701 blueprint requirements into 23 high-value scenarios, with PMO governance for review and follow-through.",
       meta: "Case study",
       tags: [
         "TOGAF 4A",
@@ -31,7 +31,7 @@ export const featuredProjects: FeaturedProjectsContent = {
       slug: "jimu-claw",
       title: "JIMU Claw",
       description:
-        "A knowledge-governance, process Q&A, and NL2SQL prototype for ERP training and consulting, with RAG and output validation (in development).",
+        "A self-initiated AI product prototype testing RAG and NL2SQL through three controls for context, prompts, and outputs (in development).",
       meta: "Product",
       status: "In Development",
       tags: ["RAG", "NL2SQL", "Knowledge Governance"],

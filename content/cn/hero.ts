@@ -18,8 +18,8 @@ export const hero: HeroContent = {
   systemsCoreLabel: "企业系统数字化转型核心示意",
   strengths: ["业务洞察", "结构化分析", "项目治理", "跨团队协同", "自驱成长"],
   evidence: [
-    { id: "research", value: "742", label: "业务访谈问题" },
-    { id: "initiatives", value: "20", label: "管理与数字化专题" },
-    { id: "requirements", value: "56", label: "财务 / 成本需求" },
+    { id: "research", value: "701", label: "蓝图需求" },
+    { id: "initiatives", value: "23", label: "高价值场景" },
+    { id: "requirements", value: "4", label: "TOGAF 架构域" },
   ],
 };
