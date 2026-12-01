@@ -2,31 +2,35 @@ import type { ContactContent } from "@/types/content";
 
 export const contact: ContactContent = {
   eyebrow: "联系",
-  title: "与我联系",
-  description: "欢迎通过邮件、LinkedIn 或下方表单沟通招聘与合作机会。不展示手机号。",
+  title: "聊聊岗位、项目或合作",
+  description:
+    "欢迎就管理咨询、数字化转型、SAP 与企业 AI 相关的岗位或项目联系我。优先复制邮箱或发 LinkedIn；需要微信可在邮件里说明。",
   emailLabel: "邮箱",
   linkedinLabel: "LinkedIn",
+  resumeLabel: "简历 PDF",
   wechatLabel: "微信",
-  wechatComingSoon: "微信二维码即将添加",
-  pageTitle: "联系",
+  pageTitle: "联系我",
   pageDescription:
-    "欢迎就招聘、合作或职业交流与我联系。请优先使用邮箱、LinkedIn 或联系表单。",
+    "招聘、项目合作或职业交流，欢迎复制邮箱、发 LinkedIn，或用下方表单生成邮件草稿。需要微信请在邮件中说明。",
   channelsTitle: "联系方式",
-  formTitle: "联系表单",
+  formTitle: "写一封邮件",
   formDescription:
-    "填写下方信息后提交。若未配置在线表单服务，将通过邮件客户端发送。",
+    "填写后点击按钮，会用你的邮件客户端生成一封草稿，确认后由你发出。若未弹出客户端，请直接复制上方邮箱。",
+  openFormLabel: "打开联系表单",
   noServiceNotice:
-    "当前未配置在线表单服务。提交将尝试打开您的邮件客户端；也可直接通过邮箱或 LinkedIn 联系。",
+    "本站为静态网站，表单不会在服务器保存任何信息；发送将打开你的邮件客户端。更稳妥的方式是复制邮箱后自行发送。",
   privacyNoticeTitle: "隐私说明",
   privacyNotice:
-    "您提交的信息仅用于回复招聘、合作或职业交流相关询问，不会出售给第三方，也不会收集与沟通无关的个人信息。",
+    "你提供的信息只用于回复本次沟通，不会出售或转交第三方。",
+  copyEmailLabel: "复制邮箱",
+  copiedLabel: "已复制",
   form: {
     name: "姓名",
     email: "邮箱",
     company: "公司 / 机构",
-    roleOrOpportunity: "职位或机会类型",
+    roleOrOpportunity: "职位或机会",
     message: "留言",
-    submit: "发送",
+    submit: "生成邮件",
     submitting: "处理中…",
     requiredHint: "必填",
   },
@@ -38,9 +42,9 @@ export const contact: ContactContent = {
   },
   status: {
     mailtoOpened:
-      "已尝试打开邮件客户端。若未自动打开，请直接发送邮件或通过 LinkedIn 联系。",
-    submitSuccess: "消息已成功发送，我会尽快回复。",
-    submitError: "发送失败，请稍后重试，或直接通过邮箱 / LinkedIn 联系。",
+      "已尝试打开邮件客户端。如果没有弹出，请直接发邮件到上方地址。",
+    submitSuccess: "消息已发送，我会尽快回复。",
+    submitError: "发送失败，请稍后重试，或直接发邮件联系。",
     honeypotBlocked: "请求已处理。",
   },
   backToHomeLabel: "返回首页",

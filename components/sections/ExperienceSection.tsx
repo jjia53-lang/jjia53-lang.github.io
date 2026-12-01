@@ -1,294 +1,173 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { ExperienceContent, ExperienceItem } from "@/types/content";
+import Link from "next/link";
+import type { EvidenceStat, ExperienceContent, ExperienceItem } from "@/types/content";
 import { Tag } from "@/components/ui/Tag";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Button } from "@/components/ui/Button";
-import { prefersReducedMotion } from "@/lib/motion";
+import { Reveal } from "@/components/ui/Reveal";
 
 type ExperienceSectionProps = {
   experience: ExperienceContent;
   variant?: "homepage" | "full";
-  homepageHighlightCount?: number;
-  headingLevel?: "h1" | "h2";
 };
 
-const DEFAULT_HOMEPAGE_HIGHLIGHTS = 3;
-
-export function ExperienceSection({
-  experience,
-  variant = "homepage",
-  homepageHighlightCount = DEFAULT_HOMEPAGE_HIGHLIGHTS,
-  headingLevel = "h2",
-}: ExperienceSectionProps) {
-  const displayedItems =
-    variant === "homepage"
-      ? experience.items.slice(0, experience.homepagePreviewCount)
-      : experience.items;
-  const timelineItems = experience.items;
-  const itemHeadingLevel = headingLevel === "h1" ? "h2" : "h3";
-  const rootRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (variant !== "homepage" || prefersReducedMotion()) return;
-    if (typeof window === "undefined" || window.innerWidth < 1024) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-    const root = rootRef.current;
-    if (!root) return;
-
-    const cards = root.querySelectorAll<HTMLElement>("[data-exp-card]");
-    const ctx = gsap.context(() => {
-      cards.forEach((card) => {
-        gsap.fromTo(
-          card,
-          { opacity: 0.35, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            ease: "power3.out",
-            duration: 0.7,
-            scrollTrigger: {
-              trigger: card,
-              start: "top 78%",
-              end: "top 40%",
-              toggleActions: "play none none reverse",
-            },
-          },
-        );
-      });
-    }, root);
-
-    return () => {
-      ctx.revert();
-    };
-  }, [variant, displayedItems.length]);
-
-  return (
-    <section id="experience" ref={rootRef} className="section-space scroll-mt-24">
-      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+export function ExperienceSection({ experience, variant = "homepage" }: ExperienceSectionProps) {
+  if (variant === "full") {
+    return (
+      <section aria-labelledby="experience-title" className="space-y-10">
         <SectionTitle
+          id="experience-title"
+          headingLevel="h1"
           eyebrow={experience.eyebrow}
-          title={experience.title}
-          description={experience.description}
-          headingLevel={headingLevel}
+          title={experience.pageTitle}
+          description={experience.pageDescription}
         />
-        {variant === "homepage" ? (
-          <Button href={experience.viewAllHref} variant="secondary" size="sm" className="shrink-0">
-            {experience.viewAllLabel}
-          </Button>
-        ) : null}
-      </div>
-
-      {variant === "homepage" ? (
-        <div className="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12">
-          <aside className="hidden lg:block">
-            <ol className="sticky top-28 space-y-6 border-l border-border pl-4">
-              {timelineItems.map((item, index) => (
-                <li key={item.id} className="space-y-1">
-                  <p className="font-mono text-[11px] tracking-[0.14em] text-foreground-muted">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <p className="text-sm font-medium text-foreground">{item.period}</p>
-                  <p className="text-xs leading-snug text-foreground-secondary">
-                    {item.project ?? item.organization}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </aside>
-
-          <ol className="space-y-8">
-            {displayedItems.map((item, index) => (
-              <li key={item.id} data-exp-card>
-                <ExperienceCard
-                  item={item}
-                  index={index}
-                  expandLabel={experience.expandLabel}
-                  collapseLabel={experience.collapseLabel}
-                  headingLevel={itemHeadingLevel}
-                  highlightLimit={homepageHighlightCount}
-                  compact
-                />
-              </li>
-            ))}
-          </ol>
-        </div>
-      ) : (
-        <ol className="space-y-8">
-          {displayedItems.map((item, index) => (
-            <li key={item.id}>
-              <ExperienceCard
-                item={item}
-                index={index}
-                expandLabel={experience.expandLabel}
-                collapseLabel={experience.collapseLabel}
-                headingLevel={itemHeadingLevel}
-                highlightLimit={item.highlights.length}
-              />
+        <ol className="space-y-6">
+          {experience.items.map((item) => (
+            <li key={item.id} id={item.id} className="scroll-mt-24">
+              <ExperienceDetail item={item} experience={experience} />
             </li>
           ))}
         </ol>
-      )}
+      </section>
+    );
+  }
+
+  return (
+    <section id="experience" aria-labelledby="experience-title" className="section-space">
+      <div className="mb-12 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <SectionTitle
+          id="experience-title"
+          eyebrow={experience.eyebrow}
+          title={experience.title}
+          description={experience.description}
+        />
+        <Button href={experience.viewAllHref} variant="secondary" size="sm" className="shrink-0 self-start sm:self-auto">
+          {experience.viewAllLabel}
+        </Button>
+      </div>
+      <div className="relative">
+        {/* Timeline rail; the inner bar fills as the list scrolls past. */}
+        <span aria-hidden="true" className="absolute bottom-2 left-[0.3125rem] top-2 w-px bg-border sm:left-[11.3125rem]" />
+        <span aria-hidden="true" className="timeline-fill absolute bottom-2 left-[0.3125rem] top-2 w-px bg-primary sm:left-[11.3125rem]" />
+        <ol className="space-y-2">
+          {experience.items.map((item, index) => {
+            const stat = item.evidence?.[0];
+            return (
+              <li key={item.id}>
+                <Reveal delay={index * 40}>
+                  <article className="group relative grid gap-1 rounded-[8px] py-5 pl-8 pr-2 transition-site hover:bg-surface sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-10 sm:pl-0 sm:pr-5">
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 top-[1.85rem] h-[0.6875rem] w-[0.6875rem] rounded-full border-2 border-primary bg-background sm:left-[10.8125rem]"
+                    />
+                    <p className="text-sm text-foreground-muted tabular sm:pl-5 sm:pt-1">{item.period}</p>
+                    <div className="sm:pl-4">
+                      <h3 className="text-lg font-semibold leading-snug text-foreground">
+                        <Link
+                          href={item.caseHref ?? `${experience.viewAllHref}#${item.id}`}
+                          transitionTypes={["nav-forward"]}
+                          className="after:absolute after:inset-0 after:content-['']"
+                        >
+                          {item.organization}
+                        </Link>
+                      </h3>
+                      <p className="mt-0.5 text-sm text-foreground-secondary">{item.role}</p>
+                      {/* Skip project line when a case study already covers it on the homepage. */}
+                      {item.project && !item.caseHref ? (
+                        <p className="mt-0.5 text-sm text-foreground-muted">{item.project}</p>
+                      ) : null}
+                      {item.caseHref ? (
+                        <p className="mt-0.5 text-xs font-medium text-primary">{experience.caseLinkLabel} →</p>
+                      ) : null}
+                    </div>
+                    {stat ? (
+                      <p className="mt-2 flex items-baseline gap-2 sm:mt-0 sm:block sm:text-right">
+                        <span className="text-2xl font-semibold tracking-tight text-foreground tabular">{stat.value}</span>
+                        <span className="block text-xs text-foreground-secondary sm:mt-0.5">{stat.label}</span>
+                      </p>
+                    ) : null}
+                  </article>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </section>
   );
 }
 
-function ExperienceCard({
-  item,
-  index,
-  expandLabel,
-  collapseLabel,
-  headingLevel,
-  highlightLimit,
-  compact = false,
-}: {
-  item: ExperienceItem;
-  index: number;
-  expandLabel: string;
-  collapseLabel: string;
-  headingLevel: "h2" | "h3";
-  highlightLimit: number;
-  compact?: boolean;
-}) {
-  const hasMore = item.highlights.length > highlightLimit;
-  const visibleHighlights = item.highlights.slice(0, highlightLimit);
-  const hiddenHighlights = item.highlights.slice(highlightLimit);
-  const Heading = headingLevel;
-  const evidence = extractEvidence(item.highlights);
-
+function EvidenceList({ evidence, inline = false }: { evidence: EvidenceStat[]; inline?: boolean }) {
   return (
-    <article className="border border-border bg-surface p-5 sm:p-7">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 space-y-1.5">
-          <p className="font-mono text-[11px] tracking-[0.16em] text-primary">
-            {String(index + 1).padStart(2, "0")}
-            <span className="mx-2 text-border-strong">/</span>
-            <span className="text-foreground-muted">{item.period}</span>
-          </p>
-          <Heading className="text-xl font-semibold tracking-tight text-foreground">
-            {item.role}
-          </Heading>
-          <p className="text-sm font-medium text-deep-blue">{item.organization}</p>
-          {item.clientName ? (
-            <p className="text-sm text-foreground-muted">{item.clientName}</p>
-          ) : null}
-          {item.project ? (
-            <p className="text-sm text-foreground-secondary">{item.project}</p>
-          ) : null}
+    <dl className={inline ? "grid grid-cols-2 gap-4 sm:grid-cols-3" : "grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-2.5"}>
+      {evidence.map((stat) => (
+        <div
+          key={stat.label}
+          className={inline ? "flex flex-col-reverse" : "flex flex-col-reverse lg:flex-row-reverse lg:items-baseline lg:justify-end lg:gap-3"}
+        >
+          <dt className="mt-0.5 text-xs leading-snug text-foreground-secondary">{stat.label}</dt>
+          <dd className="text-xl font-semibold text-foreground tabular lg:min-w-[4.5rem]">{stat.value}</dd>
         </div>
-        {item.location ? (
-          <p className="shrink-0 text-sm text-foreground-muted sm:text-right">{item.location}</p>
+      ))}
+    </dl>
+  );
+}
+
+function ExperienceDetail({ item, experience }: { item: ExperienceItem; experience: ExperienceContent }) {
+  return (
+    <article className="border border-border bg-surface p-5 sm:p-8">
+      <header className="flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-[0.8125rem] text-foreground-muted tabular">
+            {item.period}
+            {item.location ? ` · ${item.location}` : ""}
+          </p>
+          <h2 className="mt-2 text-xl font-semibold leading-snug text-foreground sm:text-2xl">{item.organization}</h2>
+          <p className="mt-1 text-[0.9375rem] font-medium text-deep-blue">
+            {item.role}
+            {item.employment ? <span className="ml-2 text-sm font-normal text-foreground-muted">{item.employment}</span> : null}
+          </p>
+          {item.project ? <p className="mt-0.5 text-sm text-foreground-secondary">{item.project}</p> : null}
+        </div>
+        {item.caseHref ? (
+          <Button href={item.caseHref} variant="secondary" size="sm" className="shrink-0 self-start" transitionTypes={["nav-forward"]}>
+            {experience.caseLinkLabel} →
+          </Button>
         ) : null}
-      </div>
+      </header>
 
-      {evidence.length > 0 ? (
-        <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-border py-5 sm:grid-cols-3">
-          {evidence.map((stat) => (
-            <div key={stat.label}>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-foreground-muted">
-                {stat.label}
-              </dt>
-              <dd className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
-                {stat.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+      {item.evidence?.length ? (
+        <div className="border-b border-border py-5">
+          <EvidenceList evidence={item.evidence} inline />
+        </div>
       ) : null}
 
-      {!compact ? (
-        <>
-          <p className="prose-site mt-5 text-sm leading-relaxed text-foreground-secondary">
-            {item.background}
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">
-            {item.roleSummary}
-          </p>
-        </>
-      ) : (
-        <p className="mt-5 text-sm leading-relaxed text-foreground-secondary">{item.roleSummary}</p>
-      )}
-
-      {visibleHighlights.length > 0 ? (
-        <ul className="mt-5 space-y-2.5">
-          {visibleHighlights.map((highlight) => (
-            <li
-              key={highlight}
-              className="flex gap-3 text-sm leading-relaxed text-foreground-secondary"
-            >
-              <span className="mt-2 h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
-              <span>{highlight}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      {hasMore ? (
-        <details className="group mt-3">
-          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-medium text-primary transition-site hover:text-primary-hover">
-            <span className="group-open:hidden">{expandLabel}</span>
-            <span className="hidden group-open:inline">{collapseLabel}</span>
-          </summary>
-          <ul className="mt-2 space-y-2.5 pb-1">
-            {hiddenHighlights.map((highlight) => (
-              <li
-                key={highlight}
-                className="flex gap-3 text-sm leading-relaxed text-foreground-secondary"
-              >
-                <span className="mt-2 h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
+      <div className="grid gap-6 pt-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
+        <div>
+          <h3 className="text-xs font-semibold text-foreground-muted">{experience.backgroundLabel}</h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-foreground-secondary">{item.background}</p>
+        </div>
+        <div>
+          <h3 className="text-xs font-semibold text-foreground-muted">{experience.contributionsLabel}</h3>
+          <ul className="mt-2 space-y-2.5">
+            {item.highlights.map((highlight) => (
+              <li key={highlight} className="flex gap-3 text-[0.9375rem] leading-relaxed text-foreground">
+                <span className="mt-[0.7rem] h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
                 <span>{highlight}</span>
               </li>
             ))}
           </ul>
-        </details>
-      ) : null}
-
-      {item.tags && item.tags.length > 0 ? (
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {item.tags.map((tag) => (
-            <li key={tag}>
-              <Tag>{tag}</Tag>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+          {item.tags?.length ? (
+            <ul className="mt-5 flex flex-wrap gap-1.5">
+              {item.tags.map((tag) => (
+                <li key={tag}>
+                  <Tag>{tag}</Tag>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </div>
     </article>
   );
-}
-
-function extractEvidence(highlights: string[]) {
-  const stats: Array<{ value: string; label: string }> = [];
-  const patterns: Array<{ re: RegExp; label: string }> = [
-    { re: /(\d+)\s*条/, label: "需求" },
-    { re: /(\d+)\s*requirements?/i, label: "Requirements" },
-    { re: /(\d+)\s*份/, label: "流程图" },
-    { re: /(\d+)\s*(?:process\s*)?diagrams?/i, label: "Diagrams" },
-    { re: /(\d+)\s*余?项\s*UAT/i, label: "UAT" },
-    { re: /(\d+)\s*\+?\s*UAT/i, label: "UAT" },
-    { re: /覆盖.*?([澳美香泰].{0,20})/, label: "区域" },
-    { re: /(Australia|United States|Hong Kong|Thailand)/i, label: "Regions" },
-  ];
-
-  for (const highlight of highlights) {
-    for (const pattern of patterns) {
-      const m = highlight.match(pattern.re);
-      if (!m) continue;
-      const value = m[1];
-      if (stats.some((s) => s.label === pattern.label)) continue;
-      if (pattern.label === "区域" || pattern.label === "Regions") {
-        if (!stats.some((s) => s.label === pattern.label)) {
-          stats.push({ value: "4", label: pattern.label });
-        }
-      } else {
-        stats.push({ value, label: pattern.label });
-      }
-      if (stats.length >= 3) return stats;
-    }
-  }
-
-  return stats.slice(0, 3);
 }

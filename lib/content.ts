@@ -17,10 +17,6 @@ export function hasAsset(value: string | null | undefined): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-export function hasAssets(values: Array<string | null | undefined>): boolean {
-  return values.some(hasAsset);
-}
-
 /** Resume file for the active locale, if configured. */
 export function getResumePdf(
   locale: Locale,

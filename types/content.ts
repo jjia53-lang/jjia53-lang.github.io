@@ -5,27 +5,22 @@ export type MediaAssets = {
   professionalHeadshot: string | null;
   chineseResumePdf: string | null;
   englishResumePdf: string | null;
+  /** Leave null until a real QR image exists — nothing is rendered for null. */
   wechatQrCode: string | null;
   jimuClawDemo: string | null;
   jimuClawGithub: string | null;
-  jimuClawScreenshots: string[];
-  jimuClawArchitecture: string | null;
 };
 
 export type ProfileContent = {
   displayName: string;
-  passportGivenName: string;
-  passportFamilyName: string;
+  fullName: string;
   positioning: string;
   priorityDirections: string[];
-  secondaryDirections: string[];
   earliestStartDate: string;
   locationPreference: string;
-  workAuthorization?: string;
   contact: {
     email: string;
     linkedin: string;
-    showWechatQr: boolean;
   };
 };
 
@@ -43,230 +38,256 @@ export type NavigationContent = {
   closeMenuLabel: string;
   footerAriaLabel: string;
   footerTagline: string;
-  footerRights: string;
+  skipLink: string;
+  languageLabel: string;
 };
 
-export type HeroCta = {
-  label: string;
-  href: string;
-};
-
-export type HeroResumeCta = {
-  label: string;
-  /** Shown when the resume file is unavailable and showWhenUnavailable is "coming-soon" */
-  comingSoonLabel: string;
-  showWhenUnavailable: "coming-soon" | "hidden";
-};
-
-export type HeroEvidenceMetric = {
+export type ProofPoint = {
   id: string;
   value: string;
   label: string;
+  /** Short context so a number is never read without its scope. */
+  note: string;
+};
+
+export type FocusLayer = {
+  id: string;
+  label: string;
+  items: string[];
 };
 
 export type HeroContent = {
+  eyebrow: string;
   displayName: string;
-  headline: string;
-  subheadline: string;
+  statement: string;
+  summary: string;
   availability: string;
-  projectsCta: HeroCta;
-  resumeCta: HeroResumeCta;
-  /** Small evidence metrics shown in the midnight hero */
-  evidence?: HeroEvidenceMetric[];
-  /** Aria label for the interactive systems core */
-  systemsCoreLabel?: string;
-  /** Personal strengths displayed around the rotating hero nodes */
-  strengths?: string[];
+  projectsCta: string;
+  resumeCta: string;
+  emailCta: string;
+  proofPoints: ProofPoint[];
+  /** Concrete map of what I work on — shown as the hero visual. */
+  focusMap: {
+    title: string;
+    layers: FocusLayer[];
+    deliveryLabel: string;
+    deliveryItems: string[];
+  };
 };
 
-export type MetricItem = {
+export type WorkingPrinciple = {
   id: string;
+  title: string;
+  body: string;
+  /** Where this habit is visible in real work. */
+  evidence: string;
+};
+
+export type QuickFact = {
   label: string;
   value: string;
-  hint?: string;
-};
-
-export type MetricsContent = {
-  eyebrow?: string;
-  title?: string;
-  items: MetricItem[];
 };
 
 export type AboutContent = {
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
   paragraphs: string[];
-  portraitLabel?: string;
-  portraitComingSoon?: string;
+  principlesTitle: string;
+  principles: WorkingPrinciple[];
+  facts: QuickFact[];
+  evidenceLabel: string;
+};
+
+export type EvidenceStat = {
+  value: string;
+  label: string;
 };
 
 export type ExperienceItem = {
   id: string;
   organization: string;
-  /** Public client name when confidentiality applies */
-  clientName?: string;
   role: string;
+  /** e.g. "Freelance / Contract" */
+  employment?: string;
   project?: string;
   period: string;
   location?: string;
-  /** Project background / context */
+  /** One sentence used on the homepage. */
+  summary: string;
   background: string;
-  /** My role summary */
-  roleSummary: string;
-  /** Key work, outcomes, methods — shown on detail page; homepage shows subset */
   highlights: string[];
+  evidence?: EvidenceStat[];
   tags?: string[];
+  /** Optional case-study link (e.g. /cn/projects/sap-s4hana/) */
+  caseHref?: string;
 };
 
 export type ExperienceContent = {
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
-  description?: string;
+  description: string;
+  pageTitle: string;
+  pageDescription: string;
   items: ExperienceItem[];
   viewAllLabel: string;
   viewAllHref: string;
-  expandLabel: string;
-  collapseLabel: string;
-  homepagePreviewCount: number;
+  caseLinkLabel: string;
+  backgroundLabel: string;
+  contributionsLabel: string;
 };
 
+/**
+ * Project kinds are shown on every card and case page so readers can tell
+ * client work, personal prototypes and simulations apart.
+ */
+export type ProjectKind = "client" | "prototype" | "simulation";
+
 export type ProjectItem = {
-  id: string;
   slug: string;
   title: string;
-  description: string;
-  meta?: string;
+  kind: ProjectKind;
+  kindLabel: string;
   status?: string;
-  tags?: string[];
-  href?: string | null;
-  demoUrl?: string | null;
-  githubUrl?: string | null;
-  /** Cover image under /public — used with next/image */
-  coverImage?: string | null;
-  coverAlt?: string;
-  /** Prefer text/CSS-led card over cover reuse */
-  coverTreatment?: "image" | "diagram";
+  period?: string;
+  role: string;
+  summary: string;
+  tags: string[];
+  /** Diagram rendered on the card (no decorative imagery). */
+  diagram: DiagramKey;
 };
 
 export type FeaturedProjectsContent = {
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
-  description?: string;
+  description: string;
   viewAllLabel: string;
   viewAllHref: string;
   viewCaseStudyLabel: string;
+  roleLabel: string;
   items: ProjectItem[];
 };
 
-export type ProjectDeliverableImage = {
+export type DiagramKey = "fsl-governance" | "jimu-architecture" | "sap-e2e";
+
+export type CaseSection = {
   id: string;
-  label: string;
-  src: string | null;
-  alt: string;
-  placeholderLabel: string;
+  title: string;
+  body?: string;
+  items?: string[];
+  /** Optional highlighted note shown after the section (e.g. contribution boundary). */
+  note?: string;
 };
 
-export type ProjectCaseStudySection = {
-  title: string;
-  items?: string[];
-  body?: string;
+export type CaseStat = {
+  value: string;
+  label: string;
+  note?: string;
+};
+
+export type DiagramLabels = Record<string, string>;
+
+/** One-screen skim summary at the top of a case study. */
+export type CaseSnapshot = {
+  problem: string;
+  role: string;
+  result: string;
 };
 
 export type ProjectCaseStudy = {
   slug: string;
   title: string;
+  kind: ProjectKind;
+  kindLabel: string;
   status?: string;
   overview: string;
-  businessContext?: ProjectCaseStudySection;
-  myRole?: ProjectCaseStudySection;
-  keyActivities?: ProjectCaseStudySection;
-  quantifiedOutcomes?: ProjectCaseStudySection;
-  deliverables?: ProjectCaseStudySection;
-  capabilitiesDemonstrated?: ProjectCaseStudySection;
-  confidentialityNotice: string;
-  /** Recruiter-friendly C-R-A-R-E structure for a sub-90-second read. */
-  readingTime?: string;
-  context?: ProjectCaseStudySection;
-  role?: ProjectCaseStudySection;
-  action?: ProjectCaseStudySection;
-  result?: ProjectCaseStudySection;
-  evidence?: ProjectCaseStudySection;
-  personalBoundary?: string;
-  /** Structured metrics for SAP project */
-  stats?: Array<{ label: string; value: string }>;
-  deliverableImages?: ProjectDeliverableImage[];
-  /** Cover shown at top of case study */
-  coverImage?: string | null;
-  coverAlt?: string;
-  /** JIMU Claw fields */
-  positioning?: string;
-  coreFeatures?: string[];
-  technologies?: string[];
+  /** Skim strip: problem → my role → result. */
+  snapshot: CaseSnapshot;
+  facts: QuickFact[];
+  stats?: CaseStat[];
+  statsTitle?: string;
+  diagram: {
+    key: DiagramKey;
+    title: string;
+    caption: string;
+    labels: DiagramLabels;
+  };
+  sections: CaseSection[];
+  tools?: string[];
+  boundary: string;
+  confidentiality: string;
   demoUrl?: string | null;
   githubUrl?: string | null;
-  demoLabel?: string;
-  githubLabel?: string;
 };
 
 export type ProjectsPageContent = {
   title: string;
-  description?: string;
+  description: string;
+  backLabel: string;
+  caseNavLabel: string;
+  tocLabel: string;
+  toolsLabel: string;
+  nextLabel: string;
+  previousLabel: string;
+  ctaTitle: string;
+  ctaBody: string;
+  demoLabel: string;
+  /** In-page canned demo (e.g. JIMU RAG preview) */
+  offlineDemoLabel: string;
+  githubLabel: string;
+  boundaryTitle: string;
+  confidentialityTitle: string;
+  portfolioTitle: string;
+  portfolioDescription: string;
+  snapshotTitle: string;
+  snapshotProblemLabel: string;
+  snapshotRoleLabel: string;
+  snapshotResultLabel: string;
 };
 
-export type ConsultingToolkitLifecycleStep = {
+export type SkillLevel = "practice" | "prototype" | "working";
+
+export type SkillItem = {
   id: string;
-  label: string;
+  name: string;
+  level: SkillLevel;
+  /** Where the skill was actually used. */
+  evidence: string;
+  /** Internal links to case studies / experience. */
+  links?: Array<{ label: string; href: string }>;
 };
 
-export type ConsultingToolkitTopic = {
+export type SkillGroup = {
   id: string;
+  title: string;
+  items: SkillItem[];
+};
+
+export type SkillsContent = {
+  eyebrow: string;
   title: string;
   description: string;
-  tags?: string[];
+  levelLabels: Record<SkillLevel, string>;
+  levelLegend: string;
+  groups: SkillGroup[];
+  samplesLabel: string;
 };
 
-export type ConsultingToolkitCategory = {
+/**
+ * Work samples for the future portfolio (SAP, Python, SQL, R, Tableau, Excel,
+ * PowerPoint …). Only items with `published: true` are rendered.
+ */
+export type PortfolioItem = {
   id: string;
-  title: string;
-  description: string;
-  /** Restrained proficiency wording, e.g. Applied in project settings */
-  proficiencyLabel?: string;
-  /** Shown by default (5–8 items) */
-  coreSkills: string[];
-  /** Shown in expand panel */
-  supportingSkills?: string[];
-  /** Named methods / frameworks with short explanations */
-  topics?: ConsultingToolkitTopic[];
-  /** Named deliverables / artifacts */
-  deliverables?: string[];
-  /** Secondary tools (e.g. CapCut) — not core consulting weight */
-  additionalTools?: ConsultingToolkitTopic[];
-};
-
-export type ConsultingToolkitContent = {
-  eyebrow?: string;
-  title: string;
-  introduction: string;
-  expandLabel: string;
-  collapseLabel: string;
-  lifecycleTitle?: string;
-  deliverablesLabel: string;
-  additionalToolsLabel: string;
-  lifecycle: ConsultingToolkitLifecycleStep[];
-  categories: ConsultingToolkitCategory[];
-};
-
-export type CapabilityItem = {
-  id: string;
-  title: string;
-  description: string;
-};
-
-export type CapabilitiesContent = {
-  eyebrow?: string;
-  title: string;
-  description?: string;
-  items: CapabilityItem[];
+  published: boolean;
+  /** Matches SkillItem.id, so a sample appears next to the skill it proves. */
+  skillIds: string[];
+  title: Record<Locale, string>;
+  summary: Record<Locale, string>;
+  format: string;
+  /** External or /public link, e.g. "/portfolio/excel-model.pdf" */
+  href: string;
+  /** Optional preview image under /public */
+  image?: string | null;
 };
 
 export type EducationItem = {
@@ -274,16 +295,13 @@ export type EducationItem = {
   school: string;
   period: string;
   degree: string;
-  major: string;
-  minor?: string;
   gpa: string;
   details?: string[];
 };
 
 export type EducationContent = {
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
-  description?: string;
   items: EducationItem[];
 };
 
@@ -299,22 +317,26 @@ export type ContactFormLabels = {
 };
 
 export type ContactContent = {
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
-  description?: string;
+  description: string;
   emailLabel: string;
   linkedinLabel: string;
-  wechatLabel?: string;
-  wechatComingSoon: string;
+  resumeLabel: string;
+  wechatLabel: string;
   pageTitle: string;
   pageDescription: string;
   channelsTitle: string;
   formTitle: string;
   formDescription: string;
+  /** CTA on the homepage contact band linking to /contact/ */
+  openFormLabel: string;
   /** Shown when no remote form provider is configured */
   noServiceNotice: string;
   privacyNoticeTitle: string;
   privacyNotice: string;
+  copyEmailLabel: string;
+  copiedLabel: string;
   form: ContactFormLabels;
   validation: {
     nameRequired: string;
@@ -338,20 +360,43 @@ export type SeoContent = {
   ogImage?: string | null;
 };
 
+export type TableauDashboard = {
+  id: string;
+  title: string;
+  summary: string;
+  /** What the viewer can do / what the view shows */
+  highlights: string[];
+  image: string;
+  /** Authentic Tableau export vs data-faithful static preview */
+  imageKind: "tableau-export" | "data-preview";
+};
+
+export type TableauContent = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  courseLabel: string;
+  toolsLabel: string;
+  downloadLabel: string;
+  downloadHref: string;
+  imageKindLabels: Record<TableauDashboard["imageKind"], string>;
+  openImageLabel: string;
+  dashboards: TableauDashboard[];
+};
+
 export type SiteContent = {
   locale: Locale;
   profile: ProfileContent;
   navigation: NavigationContent;
   hero: HeroContent;
-  metrics: MetricsContent;
   about: AboutContent;
   experience: ExperienceContent;
   featuredProjects: FeaturedProjectsContent;
   projectsPage: ProjectsPageContent;
-  consultingToolkit: ConsultingToolkitContent;
-  capabilities: CapabilitiesContent;
+  skills: SkillsContent;
   education: EducationContent;
   contact: ContactContent;
+  tableau: TableauContent;
   seo: SeoContent;
   assets: MediaAssets;
 };

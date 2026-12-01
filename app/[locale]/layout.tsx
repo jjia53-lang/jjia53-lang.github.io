@@ -1,14 +1,8 @@
 import { ViewTransition, type CSSProperties, type ReactNode } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/types";
-import {
-  fontFamilyMono,
-  fontFamilySans,
-  jetbrainsMono,
-  manrope,
-  notoSansSC,
-} from "@/lib/fonts";
+import { fontFamilyMono, fontFamilySans, manrope } from "@/lib/fonts";
 import { isLocale, locales } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
@@ -31,6 +25,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0a1a31",
+  colorScheme: "light",
+};
+
 export const dynamicParams = false;
 
 export function generateStaticParams(): Array<{ locale: Locale }> {
@@ -48,7 +47,7 @@ export default async function LocaleLayout({
     <html
       lang={locale === "cn" ? "zh-CN" : "en"}
       data-scroll-behavior="smooth"
-      className={`h-full antialiased ${manrope.variable} ${notoSansSC.variable} ${jetbrainsMono.variable}`}
+      className={`h-full antialiased ${manrope.variable}`}
       style={
         {
           "--font-family-sans": fontFamilySans,

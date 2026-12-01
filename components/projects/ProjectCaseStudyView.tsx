@@ -1,262 +1,255 @@
-import { ViewTransition } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import type { ProjectCaseStudy, ProjectDeliverableImage } from "@/types/content";
-import { hasAsset, optionalUrl } from "@/lib/content";
+import type { Locale } from "@/types";
+import type { ProjectCaseStudy, ProjectsPageContent } from "@/types/content";
+import { optionalUrl } from "@/lib/content";
+import { KindBadge } from "@/components/ui/KindBadge";
 import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
+import { ProjectDiagram } from "@/components/diagrams/ProjectDiagram";
+import { Reveal } from "@/components/ui/Reveal";
+import { CountUp } from "@/components/ui/CountUp";
+import { JimuRagDemo } from "@/components/demos/JimuRagDemo";
 
 type ProjectCaseStudyViewProps = {
+  locale: Locale;
   caseStudy: ProjectCaseStudy;
-  backLabel: string;
-  backHref: string;
+  page: ProjectsPageContent;
+  previous: ProjectCaseStudy;
+  next: ProjectCaseStudy;
+  resumePdf: string | null;
+  resumeLabel: string;
+  email: string;
 };
 
 export function ProjectCaseStudyView({
+  locale,
   caseStudy,
-  backLabel,
-  backHref,
+  page,
+  previous,
+  next,
+  resumePdf,
+  resumeLabel,
+  email,
 }: ProjectCaseStudyViewProps) {
   const demoUrl = optionalUrl(caseStudy.demoUrl);
   const githubUrl = optionalUrl(caseStudy.githubUrl);
-  const deliverableImages =
-    caseStudy.deliverableImages?.filter((image) => hasAsset(image.src)) ?? [];
-  const structuredSections = [
-    caseStudy.context,
-    caseStudy.role,
-    caseStudy.action,
-    caseStudy.result,
-    caseStudy.evidence,
-  ];
-  const hasStructuredCase = structuredSections.every(Boolean);
 
   return (
-    <article className="space-y-10 sm:space-y-12">
-      <header className="space-y-7 border-b border-border pb-10">
-        <Link
-          href={backHref}
-          transitionTypes={["nav-back"]}
-          className="group inline-flex min-h-11 items-center gap-2 text-sm text-foreground-muted transition-site hover:text-foreground"
-        >
-          <span
-            aria-hidden="true"
-            className="inline-block transition-transform duration-300 ease-out motion-safe:group-hover:-translate-x-1"
-          >
-            ←
-          </span>
-          {backLabel}
-        </Link>
+    <article className="fade-up">
+      <Link
+        href={`/${locale}/projects/`}
+        transitionTypes={["nav-back"]}
+        className="group inline-flex min-h-11 items-center gap-2 text-sm text-foreground-secondary transition-site hover:text-foreground"
+      >
+        <span aria-hidden="true" className="inline-block transition-transform motion-safe:group-hover:-translate-x-1">
+          ←
+        </span>
+        {page.backLabel}
+      </Link>
 
-        {hasAsset(caseStudy.coverImage) ? (
-          <ViewTransition
-            name={`project-cover-${caseStudy.slug}`}
-            share="project-morph"
-          >
-            <div className="relative aspect-[21/9] w-full overflow-hidden border border-border bg-background-muted shadow-[0_28px_60px_-46px_rgba(18,42,96,0.68)] sm:aspect-[2.4/1]">
-              <Image
-                src={caseStudy.coverImage}
-                alt={caseStudy.coverAlt ?? caseStudy.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 1200px"
-                className="object-cover"
-                priority
-              />
-            </div>
-          </ViewTransition>
-        ) : null}
-
-        <div className="max-w-4xl space-y-4">
-          {caseStudy.status || caseStudy.readingTime ? (
-            <div className="flex flex-wrap items-center gap-2">
-              {caseStudy.status ? (
-              <Tag tone="accent">{caseStudy.status}</Tag>
-              ) : null}
-              {caseStudy.readingTime ? (
-                <span className="rounded-full border border-border px-3 py-1 text-xs text-foreground-muted">
-                  {caseStudy.readingTime}
-                </span>
-              ) : null}
-            </div>
-          ) : null}
-          <h1 className="text-3xl font-semibold leading-[1.12] tracking-[-0.035em] text-foreground sm:text-5xl">
-            {caseStudy.title}
-          </h1>
-        </div>
-        <p className="prose-site max-w-3xl text-base leading-relaxed text-foreground-secondary sm:text-lg">
+      <header className="mt-4 border-b border-border pb-10">
+        <KindBadge kind={caseStudy.kind} label={caseStudy.kindLabel} status={caseStudy.status} />
+        <h1 className="mt-4 max-w-4xl text-[2rem] font-semibold leading-[1.15] tracking-[-0.025em] text-foreground sm:text-5xl">
+          {caseStudy.title}
+        </h1>
+        <p className="mt-5 max-w-3xl text-base leading-relaxed text-foreground-secondary sm:text-lg">
           {caseStudy.overview}
         </p>
-
-        {(demoUrl || githubUrl) && (
-          <div className="flex flex-wrap gap-3 pt-1">
+        <dl className={`mt-8 grid gap-px overflow-hidden border border-border bg-border ${caseStudy.facts.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
+          {caseStudy.facts.map((fact) => (
+            <div key={fact.label} className="bg-surface p-4">
+              <dt className="text-xs font-semibold text-foreground-muted">{fact.label}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-foreground">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {demoUrl || githubUrl || caseStudy.slug === "jimu-claw" ? (
+          <div className="mt-6 flex flex-wrap gap-3">
+            {caseStudy.slug === "jimu-claw" ? (
+              <Button href="#demo" variant="secondary">
+                {page.offlineDemoLabel}
+              </Button>
+            ) : null}
             {demoUrl ? (
               <Button href={demoUrl} target="_blank" rel="noopener noreferrer">
-                {caseStudy.demoLabel ?? "Demo"}
+                {page.demoLabel} ↗
               </Button>
             ) : null}
             {githubUrl ? (
               <Button href={githubUrl} variant="secondary" target="_blank" rel="noopener noreferrer">
-                {caseStudy.githubLabel ?? "GitHub"}
+                {page.githubLabel} ↗
               </Button>
             ) : null}
           </div>
-        )}
+        ) : null}
       </header>
 
-      {caseStudy.stats && caseStudy.stats.length > 0 ? (
-        <section>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <section
+        aria-label={page.snapshotTitle}
+        className="mt-8 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-3"
+      >
+        {(
+          [
+            { label: page.snapshotProblemLabel, body: caseStudy.snapshot.problem },
+            { label: page.snapshotRoleLabel, body: caseStudy.snapshot.role },
+            { label: page.snapshotResultLabel, body: caseStudy.snapshot.result },
+          ] as const
+        ).map((item) => (
+          <div key={item.label} className="bg-surface p-5">
+            <p className="text-xs font-semibold tracking-wide text-accent-ink">{item.label}</p>
+            <p className="mt-2 text-sm leading-relaxed text-foreground sm:text-[0.9375rem]">{item.body}</p>
+          </div>
+        ))}
+      </section>
+
+      {caseStudy.stats?.length ? (
+        <section aria-label={caseStudy.statsTitle} className="border-b border-border py-8">
+          {caseStudy.statsTitle ? (
+            <p className="mb-4 text-sm font-semibold text-foreground-secondary">{caseStudy.statsTitle}</p>
+          ) : null}
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-4">
             {caseStudy.stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-lg border border-border bg-background-muted/60 px-4 py-3"
-              >
-                <p className="text-xs text-foreground-muted">{stat.label}</p>
-                <p className="mt-1 text-lg font-semibold text-foreground">{stat.value}</p>
+              <div key={stat.label} className="flex flex-col border-l-2 border-accent pl-4">
+                <dt className="order-2 mt-1 text-sm font-medium leading-snug text-foreground">{stat.label}</dt>
+                <dd className="order-1 text-3xl font-semibold tracking-tight text-foreground tabular sm:text-4xl">
+                  <CountUp value={stat.value} />
+                </dd>
+                {stat.note ? <dd className="order-3 mt-1 text-xs leading-snug text-foreground-muted">{stat.note}</dd> : null}
               </div>
             ))}
-          </div>
+          </dl>
         </section>
       ) : null}
 
-      {hasStructuredCase ? (
-        <section className="grid gap-4 md:grid-cols-2" aria-label="Context, Role, Action, Result, Evidence">
-          {structuredSections.map((section, index) =>
-            section ? (
-              <div
-                key={section.title}
-                className={`rounded-xl border p-5 sm:p-6 ${
-                  index === 4
-                    ? "border-accent/40 bg-accent/5 md:col-span-2"
-                    : "border-border bg-background-muted/35"
-                }`}
-              >
-                <div className="mb-3 flex items-center gap-3">
-                  <span className="font-mono text-xs text-accent">0{index + 1}</span>
-                  <h2 className="text-sm font-semibold tracking-[0.04em] text-foreground">
-                    {section.title}
-                  </h2>
-                </div>
-                <CaseStudyContent section={section} />
-              </div>
-            ) : null,
-          )}
-        </section>
-      ) : (
-        <>
-          {caseStudy.businessContext ? <CaseStudyBlock section={caseStudy.businessContext} /> : null}
-          {caseStudy.myRole ? <CaseStudyBlock section={caseStudy.myRole} /> : null}
-          {caseStudy.keyActivities ? <CaseStudyBlock section={caseStudy.keyActivities} /> : null}
-          {caseStudy.quantifiedOutcomes ? <CaseStudyBlock section={caseStudy.quantifiedOutcomes} /> : null}
-          {caseStudy.deliverables ? <CaseStudyBlock section={caseStudy.deliverables} /> : null}
-        </>
-      )}
-
-      {deliverableImages.length > 0 ? (
-        <section className="space-y-4">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-foreground-muted">
-            {caseStudy.deliverables?.title ?? "Deliverables"}
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {deliverableImages.map((image) => (
-              <DeliverableCard key={image.id} image={image} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <aside className="grid gap-3 md:grid-cols-2">
-        {caseStudy.personalBoundary ? (
-          <p className="rounded-lg border border-border bg-background-muted/50 p-4 text-sm leading-relaxed text-foreground-secondary sm:p-5">
-            {caseStudy.personalBoundary}
-          </p>
-        ) : null}
-        <p className="rounded-lg border border-border bg-background-muted/50 p-4 text-sm leading-relaxed text-foreground-secondary sm:p-5">
-          {caseStudy.confidentialityNotice}
-        </p>
-      </aside>
-    </article>
-  );
-}
-
-function CaseStudyBlock({
-  section,
-}: {
-  section: { title: string; body?: string; items?: string[] };
-}) {
-  return (
-    <section className="space-y-3">
-      <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-foreground-muted">
-        {section.title}
-      </h2>
-      {section.body ? (
-        <p className="text-sm leading-relaxed text-foreground-secondary">{section.body}</p>
-      ) : null}
-      {section.items && section.items.length > 0 ? (
-        <ul className="space-y-2">
-          {section.items.map((item) => (
-            <li
-              key={item}
-              className="flex gap-2 text-sm leading-relaxed text-foreground-secondary"
-            >
-              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </section>
-  );
-}
-
-function CaseStudyContent({
-  section,
-}: {
-  section: { body?: string; items?: string[] };
-}) {
-  return (
-    <>
-      {section.body ? (
-        <p className="text-sm leading-relaxed text-foreground-secondary">{section.body}</p>
-      ) : null}
-      {section.items && section.items.length > 0 ? (
-        <ul className="space-y-2.5">
-          {section.items.map((item) => (
-            <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-foreground-secondary">
-              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </>
-  );
-}
-
-function DeliverableCard({ image }: { image: ProjectDeliverableImage }) {
-  if (hasAsset(image.src)) {
-    return (
-      <figure className="overflow-hidden rounded-lg border border-border bg-surface">
-        <div className="relative aspect-[4/3] bg-background-muted">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            sizes="(max-width: 640px) 100vw, 50vw"
-            loading="lazy"
-            className="object-cover"
-          />
-        </div>
-        <figcaption className="px-4 py-3 text-sm text-foreground-secondary">
-          {image.label}
+      <figure className="mt-10 border border-border bg-surface p-5 sm:p-7">
+        <figcaption className="mb-6">
+          <p className="text-lg font-semibold text-foreground">{caseStudy.diagram.title}</p>
+          <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-foreground-secondary">{caseStudy.diagram.caption}</p>
         </figcaption>
+        <Reveal steps>
+          <ProjectDiagram diagram={caseStudy.diagram.key} labels={caseStudy.diagram.labels} />
+        </Reveal>
       </figure>
-    );
-  }
 
-  return (
-    <div className="flex aspect-[4/3] flex-col justify-center rounded-lg border border-dashed border-border bg-background-muted/60 p-5">
-      <p className="text-sm font-medium text-foreground">{image.label}</p>
-      <p className="mt-2 text-sm text-foreground-muted">{image.placeholderLabel}</p>
-    </div>
+      {caseStudy.slug === "jimu-claw" ? (
+        <div className="mt-10">
+          <JimuRagDemo locale={locale} />
+        </div>
+      ) : null}
+
+      <div className="mt-14 grid gap-10 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16">
+        <nav aria-label={page.tocLabel} className="hidden lg:block">
+          <div className="sticky top-24">
+            <p className="text-xs font-semibold text-foreground-muted">{page.tocLabel}</p>
+            <ol className="mt-3 space-y-1 border-l border-border">
+              {caseStudy.sections.map((section) => (
+                <li key={section.id}>
+                  <a
+                    href={`#${section.id}`}
+                    className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-foreground-secondary transition-site hover:border-foreground hover:text-foreground"
+                  >
+                    {section.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </nav>
+
+        <div className="max-w-3xl space-y-12">
+          {caseStudy.sections.map((section, index) => (
+            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-24">
+              <h2 id={`${section.id}-title`} className="flex items-baseline gap-3 text-xl font-semibold text-foreground sm:text-2xl">
+                <span className="text-sm font-medium text-accent-ink tabular">{String(index + 1).padStart(2, "0")}</span>
+                {section.title}
+              </h2>
+              {section.body ? (
+                <p className="mt-4 text-base leading-[1.85] text-foreground-secondary">{section.body}</p>
+              ) : null}
+              {section.items?.length ? (
+                <ul className="mt-4 space-y-3">
+                  {section.items.map((item) => (
+                    <li key={item} className="flex gap-3 text-base leading-[1.75] text-foreground-secondary">
+                      <span className="mt-[0.8rem] h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {section.note ? (
+                <p className="mt-5 border-l-2 border-deep-blue bg-surface px-4 py-3 text-sm leading-relaxed text-foreground">
+                  {section.note}
+                </p>
+              ) : null}
+            </section>
+          ))}
+
+          {caseStudy.tools?.length ? (
+            <section aria-labelledby="tools-title">
+              <h2 id="tools-title" className="text-sm font-semibold text-foreground-muted">
+                {page.toolsLabel}
+              </h2>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {caseStudy.tools.map((tool) => (
+                  <li key={tool}>
+                    <Tag>{tool}</Tag>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <aside className="grid gap-3 md:grid-cols-2">
+            <div className="border border-border bg-surface p-5">
+              <p className="text-sm font-semibold text-foreground">{page.boundaryTitle}</p>
+              <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">{caseStudy.boundary}</p>
+            </div>
+            <div className="border border-border bg-surface p-5">
+              <p className="text-sm font-semibold text-foreground">{page.confidentialityTitle}</p>
+              <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">{caseStudy.confidentiality}</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <nav aria-label={page.caseNavLabel} className="mt-16 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
+        {[
+          { label: page.previousLabel, item: previous, type: "nav-back", align: "" },
+          { label: page.nextLabel, item: next, type: "nav-forward", align: "sm:text-right" },
+        ].map(({ label, item, type, align }) => (
+          <Link
+            key={label}
+            href={`/${locale}/projects/${item.slug}/`}
+            transitionTypes={[type]}
+            className={`group block bg-surface p-5 transition-site hover:bg-surface-elevated sm:p-6 ${align}`}
+          >
+            <p className="text-xs font-semibold text-foreground-muted">
+              {type === "nav-back" ? "← " : ""}
+              {label}
+              {type === "nav-forward" ? " →" : ""}
+            </p>
+            <p className="mt-1.5 font-semibold text-foreground group-hover:text-primary">{item.title}</p>
+            <p className="mt-0.5 text-sm text-foreground-secondary">{item.kindLabel}</p>
+          </Link>
+        ))}
+      </nav>
+
+      <section className="mt-10 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-lg font-semibold text-foreground">{page.ctaTitle}</p>
+          <p className="mt-1 text-sm text-foreground-secondary">{page.ctaBody}</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          {resumePdf ? (
+            <Button href={resumePdf} variant="secondary" size="sm" download prefetch={false}>
+              {resumeLabel}
+            </Button>
+          ) : null}
+          <Button href={`mailto:${email}`} size="sm" prefetch={false}>
+            {email}
+          </Button>
+        </div>
+      </section>
+    </article>
   );
 }

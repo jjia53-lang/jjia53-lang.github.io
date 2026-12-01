@@ -13,7 +13,7 @@ export async function generateMetadata({
 
   return createPageMetadata({
     locale,
-    title: `${content.contact.pageTitle} | ${content.profile.displayName}`,
+    title: `${content.contact.pageTitle} | ${content.profile.fullName}`,
     description: content.contact.pageDescription,
     path: "contact",
   });

@@ -1,12 +1,37 @@
 import type { AboutContent } from "@/types/content";
 
 export const about: AboutContent = {
-  eyebrow: "关于",
-  title: "从结构化分析到可落地的转型交付",
+  eyebrow: "关于我",
+  title: "经济学背景，在项目现场学会企业系统",
   paragraphs: [
-    "我把经济学的商业判断、数据分析与企业系统实施结合起来，擅长把分散需求整理成可决策、可执行、可追踪的交付结构。",
-    "项目中，我常处在业务与系统之间：组织访谈与跨团队沟通，定义问题优先级、责任边界和验证路径，并把方法沉淀为台账、SOP、培训材料与知识库。",
+    "我在威斯康星大学麦迪逊分校读经济学、辅修数据科学。读书期间自学 SAP S/4HANA 的 FICO、MM、Group Reporting 与 MDG，并以 Freelance / Contract 身份参与了联想、技源和佛山照明的 SAP 项目。",
+    "我的位置通常在业务和系统之间：把财务、运营、税务和 IT 各自的规则，整理成大家能决策、能执行、能追踪的东西。",
   ],
-  portraitLabel: "肖像",
-  portraitComingSoon: "即将更新",
+  principlesTitle: "我的工作方式",
+  evidenceLabel: "在哪里体现",
+  principles: [
+    {
+      id: "one-view",
+      title: "先把信息放进同一张表",
+      body: "讨论方案前，先让负责人、依赖、期限和版本可见。",
+      evidence: "佛山照明的 ROCI 矩阵与需求台账",
+    },
+    {
+      id: "baseline",
+      title: "以标准为基线看差异",
+      body: "先确认全球标准流程，再逐项识别本地差异。",
+      evidence: "技源四地推广的 fit-to-standard",
+    },
+    {
+      id: "tooling",
+      title: "把重复工作做成工具",
+      body: "批量、反复的工作搭成可复用流程，保留人工复核。",
+      evidence: "技源手册的 RAG 工作流、佛山照明的本地知识库",
+    },
+  ],
+  facts: [
+    { label: "求职方向", value: "管理咨询 · 数字化转型 · ERP / SAP 咨询 · 企业 AI 与数据分析" },
+    { label: "可入职", value: "2027 年 1 月，工作城市不限" },
+    { label: "语言", value: "中文（母语）· 英文（可用于跨国项目会议与文档）" },
+  ],
 };

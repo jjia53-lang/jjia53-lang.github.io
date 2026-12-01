@@ -284,9 +284,9 @@ function Field({
 
 function inputClassName(hasError: boolean) {
   return [
-    "min-h-11 w-full rounded-md border bg-surface px-3 py-2.5 text-sm text-foreground transition-site",
+    "min-h-11 w-full rounded-[3px] border bg-surface-elevated px-3 py-2.5 text-base text-foreground transition-site sm:text-sm",
     "placeholder:text-foreground-muted",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-    hasError ? "border-red-300" : "border-border hover:border-border-strong",
+    hasError ? "border-red-400" : "border-border-strong hover:border-foreground-muted",
   ].join(" ");
 }

@@ -1,140 +1,110 @@
-import type { HeroContent, MediaAssets } from "@/types/content";
+import type { CSSProperties } from "react";
+import type { HeroContent, MediaAssets, ProfileContent } from "@/types/content";
 import type { Locale } from "@/types";
 import { getResumePdf } from "@/lib/content";
 import { Button } from "@/components/ui/Button";
-import { HeroSystemsCore } from "@/components/hero/HeroSystemsCore";
+import { CountUp } from "@/components/ui/CountUp";
+import { HeroStack } from "@/components/hero/HeroStack";
 
 type HeroSectionProps = {
   locale: Locale;
   hero: HeroContent;
+  profile: ProfileContent;
   assets: MediaAssets;
-  linkedinUrl: string;
 };
 
-export function HeroSection({
-  locale,
-  hero,
-  assets,
-  linkedinUrl,
-}: HeroSectionProps) {
+const d = (ms: number) => ({ "--d": ms }) as CSSProperties;
+
+export function HeroSection({ locale, hero, profile, assets }: HeroSectionProps) {
   const resumePdf = getResumePdf(locale, assets);
-  const evidence = hero.evidence ?? [];
 
   return (
-    <section
-      id="hero"
-      className="relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden bg-hero-bg text-hero-text"
-    >
+    <section id="hero" aria-labelledby="hero-title" className="on-ink relative overflow-hidden bg-ink text-ink-text">
+      {/* Faint blueprint grid — the only background decoration. */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-80"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 55% at 70% 40%, rgba(35,87,217,0.22), transparent 60%), radial-gradient(ellipse 45% 40% at 20% 80%, rgba(84,214,198,0.1), transparent 55%), linear-gradient(180deg, #080a0f 0%, #10141c 100%)",
-        }}
         aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(143,176,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(143,176,255,0.06) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage: "radial-gradient(ellipse 80% 70% at 70% 40%, black, transparent 75%)",
+          WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 70% 40%, black, transparent 75%)",
+        }}
       />
-
-      <div className="container-site relative grid min-h-[min(92vh,820px)] items-center gap-10 py-24 sm:py-28 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-32">
-        <div className="space-y-6">
-          <div className="space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-hero-cobalt">
-              {locale === "cn"
-                ? "业务 × 系统 × 交付"
-                : "Business × Systems × Delivery"}
-            </p>
-            <h1 className="max-w-xl text-[2.35rem] font-semibold leading-[1.12] tracking-tight text-hero-text sm:text-5xl lg:text-[3.35rem]">
-              {hero.displayName}
-            </h1>
-            <p className="max-w-xl text-lg font-medium text-hero-cyan sm:text-xl">
-              {hero.headline}
-            </p>
-          </div>
-
-          <p className="prose-site max-w-xl text-sm leading-relaxed text-hero-muted sm:text-base">
-            {hero.subheadline}
+      <div className="container-site relative grid items-center lg:min-h-[min(100svh,52rem)] gap-10 pb-14 pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-6 lg:pb-16 lg:pt-32">
+        <div className="max-w-[40rem]">
+          <h1 id="hero-title">
+            <span className="hero-in block text-base font-semibold text-ink-cyan" style={d(0)}>
+              {profile.fullName}
+            </span>
+            <span
+              className="hero-in mt-5 block text-[2.15rem] font-semibold leading-[1.15] tracking-[-0.025em] text-white [text-wrap:balance] sm:text-5xl lg:text-[3.25rem]"
+              style={d(120)}
+            >
+              {hero.statement}
+            </span>
+          </h1>
+          <p className="hero-in mt-6 max-w-[34rem] text-base leading-relaxed text-ink-muted sm:text-lg" style={d(260)}>
+            {hero.summary}
           </p>
 
-          <p className="inline-flex max-w-full items-center rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 font-mono text-[11px] leading-relaxed tracking-[0.08em] text-hero-text sm:text-xs">
-            <span className="mr-2 h-1.5 w-1.5 shrink-0 rounded-full bg-hero-cyan" aria-hidden="true" />
-            {hero.availability}
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-1">
+          <div className="hero-in mt-9 flex flex-wrap gap-3" style={d(380)}>
+            <Button href={`/${locale}/#projects`} variant="ink-primary">
+              {hero.projectsCta}
+            </Button>
+            <Button href={`/${locale}/#contact`} variant="ink-secondary">
+              {hero.emailCta}
+            </Button>
             {resumePdf ? (
-              <Button
-                href={resumePdf}
-                download
-                prefetch={false}
-                className="border-transparent bg-hero-cobalt text-hero-text hover:bg-[#4a72ef] active:bg-[#3d63d8]"
-              >
-                {hero.resumeCta.label}
-              </Button>
-            ) : hero.resumeCta.showWhenUnavailable === "coming-soon" ? (
-              <Button
-                variant="secondary"
-                disabled
-                className="border-white/15 bg-transparent text-hero-muted"
-              >
-                {hero.resumeCta.label} · {hero.resumeCta.comingSoonLabel}
+              <Button href={resumePdf} variant="ink-secondary" download prefetch={false}>
+                {hero.resumeCta}
               </Button>
             ) : null}
-
-            <Button
-              href={hero.projectsCta.href}
-              variant="secondary"
-              className="border-white/20 bg-transparent text-hero-text hover:border-white/35 hover:bg-white/5"
-            >
-              {hero.projectsCta.label}
-            </Button>
-
-            <a
-              href={linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center px-1 text-sm font-medium text-hero-muted transition-site hover:text-hero-cyan"
-              aria-label={
-                locale === "cn"
-                  ? "在新窗口打开 Alfred Jia 的 LinkedIn"
-                  : "Open Alfred Jia's LinkedIn in a new window"
-              }
-            >
-              LinkedIn <span aria-hidden="true">↗</span>
-            </a>
           </div>
 
-          {evidence.length > 0 ? (
-            <dl className="grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:gap-5">
-              {evidence.map((item) => (
-                <div key={item.id}>
-                  <dd className="text-2xl font-semibold tracking-tight text-hero-text sm:text-3xl">
-                    {item.value}
-                  </dd>
-                  <dt className="mt-1 max-w-[9rem] font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-hero-muted sm:text-[10px] sm:tracking-[0.16em]">
-                    {item.label}
-                  </dt>
-                </div>
-              ))}
-            </dl>
-          ) : null}
+          <div className="hero-in mt-6 space-y-1 text-sm" style={d(480)}>
+            <p className="flex flex-wrap items-center gap-x-5">
+              <a
+                href={`mailto:${profile.contact.email}`}
+                className="inline-flex min-h-11 items-center text-ink-text underline decoration-white/30 underline-offset-4 transition-site hover:decoration-ink-cyan"
+              >
+                {profile.contact.email}
+              </a>
+              <a
+                href={profile.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center text-ink-muted underline decoration-white/20 underline-offset-4 transition-site hover:text-ink-text"
+              >
+                LinkedIn
+                <span className="sr-only">{locale === "cn" ? "（在新窗口打开）" : " (opens in a new tab)"}</span>
+              </a>
+            </p>
+            <p className="text-ink-muted">{hero.availability}</p>
+          </div>
         </div>
 
-        <div className="flex justify-center lg:justify-end">
-          <HeroSystemsCore
-            label={hero.systemsCoreLabel ?? "Enterprise systems core"}
-            nodeLabels={
-              hero.strengths ??
-              (locale === "cn"
-                ? ["业务理解", "结构化分析", "项目推进", "跨团队协同", "快速学习"]
-                : [
-                    "Business insight",
-                    "Structured thinking",
-                    "Delivery focus",
-                    "Cross-team alignment",
-                    "Fast learner",
-                  ])
-            }
-          />
+        <div className="hidden lg:block">
+          <HeroStack title={hero.focusMap.title} layers={hero.focusMap.layers} />
         </div>
+      </div>
+
+      <div className="relative border-t border-ink-line bg-ink-raised/40">
+        <dl className="container-site grid sm:grid-cols-3">
+          {hero.proofPoints.map((point) => (
+            <div
+              key={point.id}
+              className="flex flex-col py-6 sm:py-8 sm:pr-8 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-ink-line sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:border-t-0 sm:[&:not(:first-child)]:pl-8"
+            >
+              <dt className="order-2 mt-2 text-sm font-medium text-ink-text">{point.label}</dt>
+              <dd className="order-1 text-4xl font-semibold tracking-[-0.03em] text-white tabular sm:text-[2.75rem]">
+                <CountUp value={point.value} />
+              </dd>
+              <dd className="order-3 mt-1 text-[0.8125rem] leading-snug text-ink-muted">{point.note}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -2,133 +2,135 @@ import type { ProjectCaseStudy } from "@/types/content";
 
 export const sapS4hanaCaseStudy: ProjectCaseStudy = {
   slug: "sap-s4hana",
-  title: "Foshan Lighting SAP S/4HANA Upgrade & Digital Planning",
-  coverImage: "/projects/sap-transformation-cover.png",
-  coverAlt: "Cover visual for SAP S/4HANA digital transformation case",
+  title: "Foshan Lighting SAP S/4HANA Upgrade & Digital Roadmap",
+  kind: "client",
+  kindLabel: "Client program · Team output",
+  status: "Ongoing",
   overview:
-    "Served as a management consulting PMO on an SAP S/4HANA upgrade and digital roadmap, helping turn enterprise-wide requirements into traceable, reviewable, phased scenarios.",
-  readingTime: "About 75 seconds",
-  context: {
-    title: "Context",
-    body:
-      "During blueprint planning, requirements arrived from multiple business and technology teams and changed across versions. The engagement needed one traceable view for consolidation, prioritization, and management review.",
+    "During blueprint planning — a ~12-person consulting team working in parallel with seven client functions — I run PMO cadence and information governance, turning changing requirements from many sources into one traceable, reviewable view.",
+  snapshot: {
+    problem: "Requirements from many teams used different wording and kept changing; review lacked one traceable, ranked input.",
+    role: "PMO assistant: governance cadence, single log and version control; coordinated eight consultants directly.",
+    result: "The team narrowed 701 requirements to 23 priority scenarios; the view I maintained supported review and follow-up.",
   },
-  role: {
-    title: "Role",
-    body:
-      "Management consulting PMO. I owned governance cadence, trackers, and review inputs while supporting workstream leads. I was not the final business-solution decision maker and do not attribute the engagement's total output to myself.",
-  },
-  action: {
-    title: "Action",
-    items: [
-      "Maintained requirement, risk, deliverable, and action logs with owners, dependencies, deadlines, and version changes.",
-      "Supported structuring and traceability across TOGAF's business, data, application, and technology domains.",
-      "Turned review discussions into explicit owners, decisions, and next steps for follow-through.",
-    ],
-  },
-  result: {
-    title: "Result",
-    items: [
-      "At blueprint review, the team consolidated 701 accumulated requirements into 23 high-value scenarios for phased planning.",
-      "I maintained the shared governance view that supported owner follow-through; I do not claim to have originated every requirement or designed every scenario.",
-    ],
-  },
-  evidence: {
-    title: "Evidence",
-    items: [
-      "720 requirements — the July 31, 2026 V5 stage snapshot.",
-      "701 → 23 — the August 27, 2026 post-deduplication blueprint-review scope and high-value scenarios.",
-      "4 architecture domains — business, data, application, and technology.",
-    ],
-  },
-  personalBoundary:
-    "Personal boundary: I owned PMO governance, structuring support, version control, and review follow-through. The 701 requirements and 23 scenarios were cumulative team outputs; scope and solution decisions were shared by the client and workstream leads.",
-  businessContext: {
-    title: "Business Context",
-    body:
-      "The client was advancing an SAP S/4HANA upgrade and digital roadmap, requiring fragmented research issues to be translated into prioritized management and digital themes across finance, manufacturing, data, and connected systems.",
-  },
-  myRole: {
-    title: "My Role",
-    body:
-      "Management consulting PMO responsible for governance cadence, shared trackers, review inputs, and action follow-through while supporting workstream leads.",
-  },
-  keyActivities: {
-    title: "Key Activities",
-    items: [
-      "Established a ROCI (Responsible–Owner–Consulted–Informed) model and maintained closed-loop plans for issues, requirements, deliverables, dependencies, deadlines, and risks.",
-      "Ran daily reviews, weekly director updates, and biweekly management communications covering status, risks, decisions, and next steps.",
-      "Supported structuring 701 blueprint requirements across TOGAF's four domains, contributing to deduplication, prioritization, traceability, and 23 high-value scenarios.",
-      "Applied Clean Core thinking to support analysis of SAP boundaries and integrations with MES, WMS, PLM, and surrounding systems.",
-    ],
-  },
-  quantifiedOutcomes: {
-    title: "Quantified Outcomes",
-    items: [
-      "701 blueprint requirements included in the structured review scope",
-      "23 high-value scenarios created as phased-planning inputs",
-      "4 TOGAF domains used for classification and traceability",
-    ],
-  },
-  deliverables: {
-    title: "Deliverables",
-    items: [
-      "ROCI ownership matrix and PMO governance trackers",
-      "Daily reviews, weekly updates, and biweekly management materials",
-      "TOGAF 4A research-issue map and prioritized theme inventory",
-      "Clean Core and surrounding-system integration analysis",
-      "Project AI SOP and local knowledge-base approach",
-    ],
-  },
-  capabilitiesDemonstrated: {
-    title: "Capabilities Demonstrated",
-    items: [
-      "TOGAF 4A",
-      "SAP Clean Core",
-      "ROCI / PMO Governance",
-      "SAP Group Reporting",
-      "SAP MDG",
-      "Systems Integration",
-      "Executive Communication",
-      "Enterprise AI Workflow",
-    ],
-  },
-  confidentialityNotice:
-    "Confidentiality: Only sanitized aggregate counts, methods, and role boundaries are public. Requirement details, names, configurations, operating data, screenshots, files, and internal links are withheld; source evidence remains private.",
+  facts: [
+    { label: "Timeline", value: "Jun 2026 — Present" },
+    { label: "My role", value: "Junior Consultant · PMO Assistant (freelance / contract via Eviden China)" },
+    { label: "Team", value: "~12 consultants; I coordinate 8 directly" },
+    { label: "Phase", value: "Blueprint planning" },
+  ],
+  statsTitle: "Scope numbers (requirement counts, not business benefits)",
   stats: [
-    { label: "Blueprint requirements", value: "701" },
-    { label: "High-value scenarios", value: "23" },
-    { label: "TOGAF domains", value: "4" },
-    { label: "V5 stage snapshot", value: "720" },
+    { value: "701 → 23", label: "Blueprint requirements → priority scenarios", note: "Review scope as of 2026-08-27; team output" },
+    { value: "720", label: "Requirements in the V5 snapshot", note: "2026-07-31; counts change by version" },
+    { value: "8", label: "Consultants coordinated directly" },
+    { value: "7", label: "Client functions working in parallel" },
   ],
-  deliverableImages: [
+  diagram: {
+    key: "fsl-governance",
+    title: "How scattered input becomes review input",
+    caption:
+      "Schematic: requirements go into one log, are classified across TOGAF's four domains, deduplicated and reviewed; the governance cadence gives every open item an owner and a deadline. No internal client detail is shown.",
+    labels: {
+      inputs: "Scattered input",
+      in1: "Interviews",
+      in2: "Meeting notes",
+      in3: "Team requirement lists",
+      ledger: "Single log",
+      ledgerSub: "Owner · dependency · deadline · version",
+      togaf: "TOGAF 4A classification",
+      d1: "Business",
+      d2: "Data",
+      d3: "Application",
+      d4: "Technology",
+      review: "Dedupe & review",
+      reviewSub: "Importance × urgency",
+      out: "Priority scenarios",
+      outSub: "Input to phased planning",
+      snapshots: "Version snapshots",
+      snap1: "07-31 · V5 · 720",
+      snap2: "08-27 · review scope · 701",
+      snap3: "23 priority scenarios",
+      cadence: "Governance cadence",
+      c1: "Daily review",
+      c2: "Weekly · program director",
+      c3: "Biweekly · client management",
+    },
+  },
+  sections: [
     {
-      id: "architecture",
-      label: "Architecture",
-      src: null,
-      alt: "Sanitized architecture sample",
-      placeholderLabel: "Sanitized architecture sample coming soon",
+      id: "background",
+      title: "Background",
+      body:
+        "Foshan Electrical and Lighting (FSL) is upgrading to SAP S/4HANA alongside a digital roadmap. When I joined, the program was in blueprint planning: a ~12-person consulting team worked in parallel with seven client functions, and requirements from many business and technology teams kept changing as interviews and discussions progressed.",
     },
     {
-      id: "process",
-      label: "Process diagrams",
-      src: null,
-      alt: "Sanitized process sample",
-      placeholderLabel: "Sanitized process sample coming soon",
+      id: "problem",
+      title: "Problem",
+      items: [
+        "Interview findings were scattered and worded differently, so the same need showed up in several teams' lists.",
+        "Requirement versions kept changing; management review needed a traceable, ranked input rather than separate lists.",
+        "Cross-team dependencies and open decisions lacked one view of owners, deadlines and risks.",
+      ],
     },
     {
-      id: "pm-board",
-      label: "PM tracking board",
-      src: null,
-      alt: "Sanitized PM board sample",
-      placeholderLabel: "Sanitized PM board sample coming soon",
+      id: "role",
+      title: "My role",
+      body:
+        "PMO assistant. I own governance cadence, trackers and version control, and review materials, coordinating eight consultants directly and supporting workstream leads on requirement clarification and cross-domain alignment.",
+      note:
+        "Boundary: I am not the final decision maker on business solutions. The 701 requirements and 23 scenarios are cumulative team output; scope and solution decisions are made by the client and workstream leads.",
     },
     {
-      id: "exec-deck",
-      label: "Executive materials",
-      src: null,
-      alt: "Sanitized executive deck sample",
-      placeholderLabel: "Sanitized executive deck sample coming soon",
+      id: "method",
+      title: "Method",
+      items: [
+        "ROCI (Responsible–Owner–Consulted–Informed): make clear who works on each item, who decides, and who is consulted or informed.",
+        "TOGAF 4A: place each requirement in the business, data, application or technology domain to deduplicate, find dependencies and trace origins.",
+        "Importance × urgency: give review discussions a ranking basis.",
+        "Clean Core: treat standard functionality as the baseline when assessing extensions and integration with MES, WMS, PLM and other systems.",
+      ],
+    },
+    {
+      id: "actions",
+      title: "Key actions",
+      items: [
+        "Built and maintain the Gantt plan and issue / requirement / deliverable / action logs with owners, dependencies, deadlines and version changes.",
+        "Run daily reviews and support weekly program-director and biweekly client-management meetings, turning progress, risks, pending decisions and next steps into executive materials.",
+        "Help structure blueprint requirements across TOGAF's four domains for deduplication, prioritization and traceability.",
+        "Support mapping of core processes and MES / WMS / PLM integration needs under Clean Core.",
+        "Researched Migration Cockpit, MDG DQM / Consolidation, Rule Mining and controlled text classification for migration and meeting records; wrote the project AI-use SOP and built a local knowledge base to check terminology, meaning and speaker identification.",
+      ],
+    },
+    {
+      id: "deliverables",
+      title: "My deliverables",
+      items: [
+        "ROCI matrix and PMO governance trackers",
+        "Daily review notes and weekly / biweekly management materials",
+        "Requirement view classified across TOGAF's four domains, with traceability",
+        "Clean Core and surrounding-system integration notes",
+        "Project AI-use SOP and local knowledge base",
+      ],
+    },
+    {
+      id: "result",
+      title: "Result",
+      body:
+        "Before the August 27, 2026 blueprint review, the team deduplicated and classified 701 accumulated requirements into 23 priority scenarios as input to phased planning; the shared view I maintain tracks owners and deadlines for requirements, risks and actions. The program is ongoing — these numbers describe requirement scope, not go-live results or business benefits.",
+    },
+    {
+      id: "reflection",
+      title: "Reflection",
+      items: [
+        "Requirement counts move with every version — 720 at the end of July, 701 in the late-August review scope. Any number I quote needs a date and a definition.",
+        "PMO work is valuable when it makes “who owns it, by when, depending on whom” visible; structure on its own never replaces business judgment.",
+      ],
     },
   ],
+  tools: ["ROCI", "TOGAF 4A", "Clean Core", "Gantt", "Issue / RAID logs", "SAP S/4HANA", "Group Reporting", "MDG"],
+  boundary:
+    "I own PMO governance, structuring support, version control and review follow-through. Requirements and scenarios are cumulative team output; solution and scope decisions are shared by the client and workstream leads.",
+  confidentiality:
+    "Only anonymized totals, methods and role boundaries are published. No internal requirement details, names, system configuration, business data, screenshots or files.",
 };

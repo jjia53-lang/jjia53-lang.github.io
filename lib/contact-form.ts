@@ -94,7 +94,7 @@ export function createMailtoAdapter(): ContactFormAdapter {
       }
 
       const subject = encodeURIComponent(
-        `Contact from alfredjia.com — ${payload.name}`,
+        `Portfolio contact — ${payload.name}`,
       );
       const body = encodeURIComponent(buildMailtoBody(payload));
       const href = `mailto:${payload.recipientEmail}?subject=${subject}&body=${body}`;
@@ -180,7 +180,7 @@ export function createWeb3FormsAdapter(accessKey: string): ContactFormAdapter {
             role_or_opportunity: payload.roleOrOpportunity,
             message: payload.message,
             botcheck: payload.website,
-            subject: `Contact from alfredjia.com — ${payload.name}`,
+            subject: `Portfolio contact — ${payload.name}`,
           }),
         });
 

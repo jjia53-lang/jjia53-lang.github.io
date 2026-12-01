@@ -1,31 +1,55 @@
 import type { HeroContent } from "@/types/content";
 
 export const hero: HeroContent = {
+  eyebrow: "Management consulting · Digital transformation · ERP / SAP · Enterprise AI",
   displayName: "Alfred Jia",
-  headline: "Digital Transformation & SAP Consultant",
-  subheadline:
-    "I connect business, systems, and delivery through structured analysis—supporting global SAP S/4HANA rollouts, digital transformation planning, and enterprise AI knowledge workflows.",
-  availability: "Graduating Dec 2026 · Available Jan 2027 · F-1 OPT eligible",
-  projectsCta: {
-    label: "View Case Studies",
-    href: "#projects",
-  },
-  resumeCta: {
-    label: "Download Resume",
-    comingSoonLabel: "Coming Soon",
-    showWhenUnavailable: "coming-soon",
-  },
-  systemsCoreLabel: "Abstract enterprise systems transformation core",
-  strengths: [
-    "Business insight",
-    "Structured thinking",
-    "Project governance",
-    "Cross-team alignment",
-    "Self-directed growth",
+  statement: "I turn scattered business requirements into system plans people can decide on and track.",
+  summary:
+    "Economics B.S. at UW–Madison with a Data Science minor. I've worked on three SAP programs — Lenovo, TSI and Foshan Lighting — across PMO governance, FICO testing and a global rollout.",
+  availability: "Graduating Dec 2026 · Available Jan 2027 · Open to relocation",
+  projectsCta: "View case studies",
+  resumeCta: "Download resume (PDF)",
+  emailCta: "Contact me",
+  proofPoints: [
+    {
+      id: "sap",
+      value: "3",
+      label: "SAP programs",
+      note: "Lenovo · TSI · Foshan Lighting",
+    },
+    {
+      id: "uat",
+      value: "30+",
+      label: "UAT scenarios",
+      note: "TSI global rollout: AU · US · HK · TH",
+    },
+    {
+      id: "scope",
+      value: "701→23",
+      label: "Blueprint requirements → priority scenarios",
+      note: "Foshan Lighting, team output; I ran PMO governance",
+    },
   ],
-  evidence: [
-    { id: "research", value: "701", label: "Blueprint requirements" },
-    { id: "initiatives", value: "23", label: "High-value scenarios" },
-    { id: "requirements", value: "4", label: "TOGAF domains" },
-  ],
+  focusMap: {
+    title: "Where I work",
+    layers: [
+      {
+        id: "business",
+        label: "Business",
+        items: ["Group finance", "Manufacturing cost", "Intercompany & allocation", "End-to-end processes"],
+      },
+      {
+        id: "systems",
+        label: "Systems",
+        items: ["SAP S/4HANA", "FICO", "Group Reporting", "MDG", "MES / WMS / PLM integration"],
+      },
+      {
+        id: "data",
+        label: "Data & AI",
+        items: ["Excel modeling", "SQL", "Python / Pandas", "RAG", "NL2SQL"],
+      },
+    ],
+    deliveryLabel: "How I deliver",
+    deliveryItems: ["PMO trackers", "ROCI", "UAT", "User manuals", "SOPs"],
+  },
 };

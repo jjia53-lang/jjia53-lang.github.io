@@ -1,19 +1,19 @@
 import type { SeoContent } from "@/types/content";
 
 export const seo: SeoContent = {
-  title: "贾嘉 Alfred｜管理咨询与数字化转型",
+  title: "贾嘉 Alfred Jia｜管理咨询 · 数字化转型 · SAP 咨询",
   description:
-    "威斯康星大学麦迪逊分校经济学本科生、数据科学辅修；具备 SAP S/4HANA 全球 rollout、数智化规划、PMO、集团财务、制造成本与企业 AI 项目经验。",
+    "贾嘉 Alfred，威斯康星大学麦迪逊分校经济学本科（辅修数据科学）。参与联想、技源、佛山照明 SAP 项目，涉及 PMO 治理、SAP FICO、全球推广与企业 AI 原型。2027 年 1 月可入职。",
   keywords: [
-    "数字化转型",
-    "技术咨询",
+    "贾嘉",
+    "Alfred Jia",
     "管理咨询",
+    "数字化转型",
     "SAP 咨询",
-    "ERP 咨询",
     "SAP S/4HANA",
+    "SAP FICO",
     "PMO",
-    "应届生",
-    "贾嘉 Alfred",
+    "企业 AI",
   ],
-  ogImage: "/og.png",
+  ogImage: "/og.jpg",
 };

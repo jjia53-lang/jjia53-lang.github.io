@@ -3,97 +3,127 @@ import type { ProjectCaseStudy } from "@/types/content";
 export const jimuClawCaseStudy: ProjectCaseStudy = {
   slug: "jimu-claw",
   title: "JIMU Claw / 积木 Claw",
+  kind: "prototype",
+  kindLabel: "个人项目 · 原型开发中",
   status: "开发中",
-  coverImage: "/projects/jimu-claw-cover.png",
-  coverAlt: "JIMU Claw 企业 AI 知识库产品封面示意",
   overview:
-    "面向 ERP 培训与咨询知识场景的个人 AI 产品原型，验证 RAG 检索、流程问答与 NL2SQL 两条路径，并把可控性前置到工作流设计。",
-  readingTime: "约 70 秒",
-  context: {
-    title: "Context｜问题情境",
-    body:
-      "ERP 知识散落在 SOP、制度、权限、模块资料、测试材料和项目文档中；普通搜索难以连接业务语义，通用大模型回答又缺少来源与结果校验。",
+    "一个面向 ERP 培训与咨询知识的企业 AI 原型：用 RAG 回答知识与流程问题，用 NL2SQL 回答经营数据问题，并把“可控性”提前设计进工作流。",
+  snapshot: {
+    problem: "ERP 知识散落、通用模型缺少来源，自然语言问数又容易写错 SQL 或口径。",
+    role: "个人发起人：独立完成问题定义、双路径原型与输出控制 SOP。",
+    result: "形成 RAG + NL2SQL 双路径框架与三段式校验；尚未上线，不报告业务效果。",
   },
-  role: {
-    title: "Role｜我的角色",
-    body:
-      "个人发起人兼原型设计者，独立完成问题定义、工具选型、流程搭建和验证框架。项目没有客户委托、交付团队或生产运维范围。",
-  },
-  action: {
-    title: "Action｜关键行动",
-    items: [
-      "用 Dify、WeKnora 搭建 RAG 检索与流程问答路径，拆分知识对象、召回和回答校验。",
-      "用 DB-GPT、SQLite 与 Cursor 探索 NL2SQL，从自然语言解析、查询生成到结果解释。",
-      "建立上下文、提示词、输出校验 3 个控制点，并用 Coze 与 Codex 做交叉检查。",
-    ],
-  },
-  result: {
-    title: "Result｜当前结果",
-    items: [
-      "形成覆盖知识问答与数据问答的双路径原型框架，并沉淀一套三段式输出控制 SOP。",
-      "当前仍为开发中原型，尚未生产部署，也没有真实用户、准确率、节省工时或商业收益数据；因此不将探索结果表述为业务成效。",
-    ],
-  },
-  evidence: {
-    title: "Evidence｜量化证据",
-    items: [
-      "2 条原型路径｜RAG 知识/流程问答 + NL2SQL 数据问答。",
-      "3 个控制点｜上下文管理、提示词设计、输出校验。",
-      "6 类知识对象｜SOP、制度、权限、模块知识、测试资料、项目文档。",
-      "7 项工具验证｜Dify、WeKnora、DB-GPT、SQLite、Cursor、Coze、Codex。",
-    ],
-  },
-  personalBoundary:
-    "个人边界：这是个人学习与产品探索，证据反映原型覆盖范围和验证动作，不代表企业级上线、模型训练、生产稳定性或已实现的业务收益。",
-  positioning:
-    "面向 ERP 培训和企业咨询场景的知识治理、流程问答与 NL2SQL 原型。",
-  myRole: {
-    title: "产品定位",
-    body:
-      "把 SOP、制度、权限、模块知识、测试资料与项目文档组织为可检索、可问答、可查询的数据与知识入口。",
-  },
-  coreFeatures: [
-    "核心业务场景知识检索",
-    "业务流程问答",
-    "数据问答与 Natural Language to SQL",
-    "SOP、制度与权限知识治理",
-    "模块知识、测试资料与项目文档治理",
-    "上下文、提示词与输出校验 SOP",
+  facts: [
+    { label: "时间", value: "2026.05 — 至今" },
+    { label: "我的角色", value: "个人发起人与原型设计者" },
+    { label: "状态", value: "原型开发中，未上线，无真实用户" },
+    { label: "工具", value: "Dify · WeKnora · DB-GPT · SQLite · Cursor" },
   ],
-  technologies: ["Dify", "WeKnora", "DB-GPT", "SQLite", "Cursor", "Coze", "Codex"],
-  keyActivities: {
-    title: "核心功能",
-    items: [
-      "学习 Transformer 与 Attention 机制，并用 Dify、WeKnora 构建 RAG 知识检索与业务流程问答原型。",
-      "结合 DB-GPT、SQLite 与 Cursor 探索 NL2SQL，从自然语言解析到数据查询与结果解释。",
-      "建立上下文管理、提示词设计和输出校验 SOP，提升知识回答与数据结果的可控性。",
-      "使用 Coze 与 Codex 进行交叉验证，持续测试不同企业知识与数据问答路径。",
-    ],
-  },
-  capabilitiesDemonstrated: {
-    title: "能力体现",
-    items: [
-      "AI Product",
-      "Enterprise Knowledge",
-      "RAG",
-      "Natural Language to SQL",
-      "ERP Training",
-      "Context Management",
-      "Prompt Design",
-      "Output Validation",
-    ],
-  },
-  confidentialityNotice:
-    "保密处理：仅使用公开、虚构或脱敏样例验证；不接入客户生产系统，不上传客户文档、业务数据、账号、权限或系统配置。任何后续演示素材均须先去标识化并通过人工复核。",
+  statsTitle: "原型范围（不是效果指标）",
   stats: [
-    { label: "原型路径", value: "2" },
-    { label: "控制点", value: "3" },
-    { label: "知识对象", value: "6" },
-    { label: "验证工具", value: "7" },
+    { value: "3", label: "核心场景", note: "知识检索 · 流程问答 · 经营数据问数" },
+    { value: "2", label: "原型路径", note: "RAG 与 NL2SQL" },
+    { value: "3", label: "控制点", note: "上下文 · Prompt · 输出校验" },
+    { value: "6", label: "知识对象类型" },
   ],
+  diagram: {
+    key: "jimu-architecture",
+    title: "两条原型路径与三个控制点",
+    caption:
+      "架构示意：知识类问题走 RAG 路径并返回来源，数据类问题走 NL2SQL 路径；两条路径共用上下文、Prompt 与输出校验三个控制点。仅使用公开、虚构或脱敏样例。",
+    labels: {
+      laneA: "知识问答 · RAG",
+      a1: "知识对象",
+      a1sub: "SOP · 制度 · 权限 · 模块知识 · 测试资料 · 项目文档",
+      a2: "检索召回",
+      a2sub: "Dify · WeKnora",
+      a3: "带来源的回答",
+      laneB: "数据问数 · NL2SQL",
+      b1: "自然语言问题",
+      b2: "生成 SQL",
+      b2sub: "DB-GPT",
+      b3: "查询与解释",
+      b3sub: "SQLite",
+      controls: "控制点",
+      k1: "上下文管理",
+      k2: "Prompt 设计",
+      k3: "输出校验",
+      cross: "交叉验证：Coze · Codex",
+      status: "原型 · 未上线",
+    },
+  },
+  sections: [
+    {
+      id: "background",
+      title: "背景",
+      body:
+        "ERP 项目的知识散落在 SOP、制度、权限说明、模块资料、测试案例和项目文档里，经营数据查询又依赖会写 SQL 的人。这个项目延续了我在技源（培训手册的 RAG 工作流）和佛山照明（本地知识库）中的做法，把它单独做成一个可以反复验证的原型。",
+    },
+    {
+      id: "problem",
+      title: "问题",
+      items: [
+        "普通关键字搜索连不上业务语义，例如同一流程在不同文档里叫法不同。",
+        "通用大模型的回答缺少来源，难以判断是否可信。",
+        "自然语言问数存在 SQL 写错和口径不一致的风险。",
+      ],
+    },
+    {
+      id: "role",
+      title: "我的角色",
+      body:
+        "个人发起人与原型设计者：独立完成问题定义、工具选型、流程搭建和验证框架。",
+      note: "边界：这是个人学习与产品探索，没有客户委托、交付团队或生产运维范围。",
+    },
+    {
+      id: "method",
+      title: "方法",
+      items: [
+        "先系统学习 Transformer / Attention 等基础机制，再做工具选型。",
+        "把问题分成三类场景——知识检索、业务流程问答、经营数据问数——分别验证。",
+        "两条路径独立搭建：RAG（Dify、WeKnora）与 NL2SQL（DB-GPT、SQLite）。",
+        "在 Coze、Codex 等工具中做跨场景交叉验证。",
+      ],
+    },
+    {
+      id: "actions",
+      title: "关键行动",
+      items: [
+        "把 SOP、制度、权限、模块知识、测试资料、项目文档 6 类内容整理为可检索、可维护的知识对象。",
+        "用 Dify、WeKnora 搭建 RAG 检索与流程问答，拆分知识对象、召回与回答校验。",
+        "用 DB-GPT、SQLite 与 Cursor 实现从自然语言解析、SQL 生成到结果解释的问数流程。",
+        "沉淀上下文管理、Prompt 设计与输出校验三段式 SOP。",
+      ],
+    },
+    {
+      id: "deliverables",
+      title: "交付物",
+      items: [
+        "覆盖知识问答与数据问数的双路径原型",
+        "上下文 / Prompt / 输出校验 SOP",
+        "6 类知识对象的整理与治理规则",
+      ],
+    },
+    {
+      id: "result",
+      title: "当前结果",
+      body:
+        "已形成双路径原型框架和一套输出控制 SOP。原型尚未部署，没有真实用户、准确率、节省工时或商业收益数据，因此这里不报告业务效果。",
+    },
+    {
+      id: "reflection",
+      title: "反思与下一步",
+      items: [
+        "原型阶段的难点更多在知识对象怎么拆、来源怎么保留，而不只是选哪个模型。",
+        "下一步需要一套固定的测试问题集，用来比较不同路径的回答质量，再决定是否做公开演示。",
+      ],
+    },
+  ],
+  tools: ["Dify", "WeKnora", "DB-GPT", "SQLite", "Cursor", "Coze", "Codex"],
+  boundary:
+    "个人原型。所列数字描述原型覆盖范围与验证动作，不代表企业级上线、模型训练、生产稳定性或已实现的业务收益。",
+  confidentiality:
+    "仅使用公开、虚构或脱敏样例；不接入客户生产系统，不上传客户文档、业务数据、账号、权限或系统配置。",
   demoUrl: null,
   githubUrl: null,
-  demoLabel: "在线演示",
-  githubLabel: "GitHub",
-  deliverableImages: [],
 };

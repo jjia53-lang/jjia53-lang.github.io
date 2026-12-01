@@ -1,21 +1,25 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import Link from "next/link";
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
+type ButtonVariant = "primary" | "secondary" | "ghost" | "ink-primary" | "ink-secondary";
 type ButtonSize = "sm" | "md";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
     "bg-primary text-foreground-inverse hover:bg-primary-hover active:bg-primary-active border border-transparent",
   secondary:
-    "bg-surface text-foreground border border-border hover:border-border-strong hover:bg-background-muted",
+    "bg-surface text-foreground border border-border-strong hover:border-foreground hover:bg-surface-elevated",
   ghost:
     "bg-transparent text-foreground-secondary border border-transparent hover:bg-background-muted hover:text-foreground",
+  "ink-primary":
+    "bg-primary text-white border border-transparent hover:bg-[#3567e8] active:bg-primary-hover",
+  "ink-secondary":
+    "bg-transparent text-ink-text border border-white/25 hover:border-white/50 hover:bg-white/5",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "min-h-11 px-3.5 text-sm",
-  md: "min-h-11 px-4 text-sm",
+  sm: "min-h-11 px-4 text-sm",
+  md: "min-h-12 px-5 text-[0.9375rem]",
 };
 
 type CommonProps = {
@@ -42,17 +46,10 @@ function cx(...parts: Array<string | false | undefined>) {
 }
 
 export function Button(props: ButtonProps) {
-  const {
-    variant = "primary",
-    size = "md",
-    className,
-    children,
-    ...rest
-  } = props;
+  const { variant = "primary", size = "md", className, children, ...rest } = props;
 
   const classes = cx(
-    "inline-flex items-center justify-center gap-2 rounded-sm font-medium transition-site",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "inline-flex items-center justify-center gap-2 rounded-[3px] font-semibold transition-site",
     "disabled:pointer-events-none disabled:opacity-50",
     variantClasses[variant],
     sizeClasses[size],

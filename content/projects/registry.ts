@@ -43,3 +43,16 @@ export function getProjectCaseStudy(
 export function getAllProjectCaseStudies(locale: Locale): ProjectCaseStudy[] {
   return PROJECT_SLUGS.map((slug) => caseStudiesByLocale[locale][slug]);
 }
+
+/** Previous / next case for in-page navigation (wraps around). */
+export function getAdjacentCaseStudies(
+  locale: Locale,
+  slug: ProjectSlug,
+): { previous: ProjectCaseStudy; next: ProjectCaseStudy } {
+  const index = PROJECT_SLUGS.indexOf(slug);
+  const count = PROJECT_SLUGS.length;
+  return {
+    previous: caseStudiesByLocale[locale][PROJECT_SLUGS[(index - 1 + count) % count]],
+    next: caseStudiesByLocale[locale][PROJECT_SLUGS[(index + 1) % count]],
+  };
+}

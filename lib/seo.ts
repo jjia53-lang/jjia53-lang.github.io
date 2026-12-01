@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/types";
 
-export const SITE_URL = "https://alfredjia.com";
+/**
+ * Canonical origin used for canonical links, Open Graph URLs and the sitemap.
+ * The site is served from GitHub Pages; set NEXT_PUBLIC_SITE_URL at build time
+ * if a custom domain (with a CNAME) is configured later.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://jjia53-lang.github.io").replace(/\/+$/, "");
 export const SITE_NAME = "Alfred Jia";
 
 function normalizePath(path: string): string {
@@ -23,6 +28,7 @@ export function localizedAlternates(locale: Locale, path = "") {
     languages: {
       "zh-CN": localizedPath("cn", path),
       en: localizedPath("en", path),
+      "x-default": localizedPath("cn", path),
     },
   };
 }
@@ -42,7 +48,7 @@ export function createPageMetadata({
   description,
   path = "",
   keywords,
-  image,
+  image = "/og.jpg",
 }: CreateMetadataOptions): Metadata {
   const canonicalPath = localizedPath(locale, path);
   const imageUrl = image ? absoluteUrl(image) : undefined;
@@ -69,11 +75,19 @@ export function createPageMetadata({
             images: [
               {
                 url: imageUrl,
+                width: 1200,
+                height: 630,
                 alt: title,
               },
             ],
           }
         : {}),
+    },
+    twitter: {
+      card: imageUrl ? "summary_large_image" : "summary",
+      title,
+      description,
+      ...(imageUrl ? { images: [imageUrl] } : {}),
     },
   };
 }

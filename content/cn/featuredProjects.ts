@@ -1,57 +1,51 @@
 import type { FeaturedProjectsContent } from "@/types/content";
 
 export const featuredProjects: FeaturedProjectsContent = {
-  eyebrow: "项目",
-  title: "精选项目",
-  description: "咨询交付与产品探索案例，详情见独立案例页。",
-  viewAllLabel: "查看全部项目",
+  eyebrow: "项目案例",
+  title: "项目案例",
+  description:
+    "一个客户项目、一个个人原型、一个小组仿真。每个案例都写明哪些是我做的，哪些是团队成果。",
+  viewAllLabel: "全部案例",
   viewAllHref: "/cn/projects/",
-  viewCaseStudyLabel: "查看案例",
+  viewCaseStudyLabel: "阅读案例",
+  roleLabel: "我的角色：",
   items: [
     {
-      id: "sap-s4hana",
       slug: "sap-s4hana",
       title: "佛山照明 SAP S/4HANA 升级与数智化规划",
-      description:
-        "参与将 701 条蓝图需求结构化并沉淀为 23 项高价值场景，以 PMO 治理支持跨团队评审与跟进。",
-      meta: "咨询案例",
-      tags: [
-        "TOGAF 4A",
-        "Clean Core",
-        "PMO",
-        "SAP S/4HANA",
-      ],
-      href: "/cn/projects/sap-s4hana/",
-      coverImage: "/projects/sap-transformation-cover.png",
-      coverAlt: "SAP S/4HANA 数字化转型项目封面示意",
-      coverTreatment: "image",
+      kind: "client",
+      kindLabel: "客户项目 · 团队成果",
+      status: "进行中",
+      period: "2026.06 — 至今",
+      role: "PMO 助理：治理节奏、台账与评审输入",
+      summary:
+        "多团队需求持续变化。我用一套统一台账和 TOGAF 四域归类，支持团队把 701 条需求收敛为 23 项高价值场景。",
+      tags: ["PMO", "ROCI", "TOGAF 4A", "Clean Core"],
+      diagram: "fsl-governance",
     },
     {
-      id: "jimu-claw",
       slug: "jimu-claw",
       title: "JIMU Claw / 积木 Claw",
-      description:
-        "个人 AI 产品原型：验证 RAG 与 NL2SQL 两条路径，以 3 个控制点约束上下文、提示词与输出（开发中）。",
-      meta: "产品",
+      kind: "prototype",
+      kindLabel: "个人项目 · 原型开发中",
       status: "开发中",
-      tags: ["RAG", "NL2SQL", "知识治理"],
-      href: "/cn/projects/jimu-claw/",
-      coverImage: "/projects/jimu-claw-cover.png",
-      coverAlt: "JIMU Claw 企业 AI 知识库产品封面示意",
-      coverTreatment: "image",
+      period: "2026.05 — 至今",
+      role: "独立发起与原型设计",
+      summary:
+        "面向 ERP 知识的 AI 原型：知识问题走 RAG，数据问题走 NL2SQL，再用三个控制点约束回答质量。",
+      tags: ["RAG", "NL2SQL", "Dify", "DB-GPT"],
+      diagram: "jimu-architecture",
     },
     {
-      id: "sap-e2e-simulation",
       slug: "sap-e2e-simulation",
       title: "SAP 端到端业务仿真",
-      description:
-        "以快消企业为案例，设计双公司架构与采购、生产、销售、库存、财务端到端流程。",
-      meta: "仿真案例",
-      tags: ["SAP", "流程设计", "财务"],
-      href: "/cn/projects/sap-e2e-simulation/",
-      coverImage: "/projects/sap-e2e-cover.png",
-      coverTreatment: "image",
-      coverAlt: "SAP 端到端业务流程仿真封面示意",
+      kind: "simulation",
+      kindLabel: "仿真实践 · 小组项目",
+      role: "流程设计与财务逻辑梳理",
+      summary:
+        "小组项目：在 SAP 系统中搭建北京、上海双公司架构，跑通从采购到财务结算的全流程。",
+      tags: ["SAP", "流程设计", "公司间交易", "成本核算"],
+      diagram: "sap-e2e",
     },
   ],
 };

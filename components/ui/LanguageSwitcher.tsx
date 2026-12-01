@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/types";
@@ -7,82 +8,57 @@ import { switchLocalePath } from "@/lib/i18n";
 
 type LanguageSwitcherProps = {
   locale: Locale;
-  className?: string;
-  tone?: "default" | "hero";
+  label: string;
+  tone?: "default" | "ink";
   onNavigate?: () => void;
 };
 
-export function LanguageSwitcher({
-  locale,
-  className = "",
-  tone = "default",
-  onNavigate,
-}: LanguageSwitcherProps) {
-  const pathname = usePathname();
-  const target: Locale = locale === "cn" ? "en" : "cn";
-  const href = switchLocalePath(pathname, target);
+const options: Array<{ locale: Locale; label: string; hrefLang: string; name: string }> = [
+  { locale: "cn", label: "中文", hrefLang: "zh-CN", name: "中文" },
+  { locale: "en", label: "EN", hrefLang: "en", name: "English" },
+];
 
-  const options: Array<{ locale: Locale; label: string; hrefLang: string }> = [
-    { locale: "cn", label: "中文", hrefLang: "zh-CN" },
-    { locale: "en", label: "EN", hrefLang: "en" },
-  ];
+export function LanguageSwitcher({ locale, label, tone = "default", onNavigate }: LanguageSwitcherProps) {
+  const pathname = usePathname() ?? `/${locale}/`;
+  // Keep the in-page anchor (e.g. #skills) when switching languages.
+  const [hash, setHash] = useState("");
+  useEffect(() => {
+    const update = () => setHash(window.location.hash);
+    update();
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
 
-  const shell =
-    tone === "hero"
-      ? "border-white/20 bg-white/5"
-      : "border-border bg-background-muted";
-  const active =
-    tone === "hero"
-      ? "bg-white/15 text-hero-text"
-      : "bg-surface text-foreground shadow-sm";
-  const idle =
-    tone === "hero"
-      ? "text-hero-muted hover:text-hero-text"
-      : "text-foreground-muted hover:text-foreground";
+  const shell = tone === "ink" ? "border-white/20" : "border-border-strong";
+  const active = tone === "ink" ? "bg-white/15 text-white" : "bg-foreground text-background";
+  const idle = tone === "ink" ? "text-ink-muted hover:text-white" : "text-foreground-secondary hover:text-foreground";
 
   return (
-    <div
-      className={["inline-flex items-center rounded-sm border p-0.5", shell, className]
-        .filter(Boolean)
-        .join(" ")}
-      role="group"
-      aria-label={locale === "cn" ? "语言切换" : "Language"}
-    >
-      {options.map((option) => {
-        const isActive = option.locale === locale;
-        const optionHref =
-          option.locale === locale ? pathname : switchLocalePath(pathname, option.locale);
-
-        if (isActive) {
-          return (
-            <span
-              key={option.locale}
-              className={[
-                "inline-flex min-h-11 min-w-11 items-center justify-center rounded-[3px] px-3 text-xs font-semibold",
-                active,
-              ].join(" ")}
-              aria-current="true"
-            >
-              {option.label}
-            </span>
-          );
-        }
-
-        return (
+    <div className={`inline-flex items-center rounded-[3px] border p-0.5 ${shell}`} role="group" aria-label={label}>
+      {options.map((option) =>
+        option.locale === locale ? (
+          <span
+            key={option.locale}
+            lang={option.hrefLang}
+            aria-current="true"
+            className={`inline-flex min-h-10 min-w-10 items-center justify-center rounded-[2px] px-2.5 text-xs font-semibold ${active}`}
+          >
+            {option.label}
+          </span>
+        ) : (
           <Link
             key={option.locale}
-            href={option.locale === target ? href : optionHref}
+            href={`${switchLocalePath(pathname, option.locale)}${hash}`}
             hrefLang={option.hrefLang}
+            lang={option.hrefLang}
             onClick={onNavigate}
-            className={[
-              "inline-flex min-h-11 min-w-11 items-center justify-center rounded-[3px] px-3 text-xs font-medium transition-site",
-              idle,
-            ].join(" ")}
+            aria-label={option.name}
+            className={`inline-flex min-h-10 min-w-10 items-center justify-center rounded-[2px] px-2.5 text-xs font-medium transition-site ${idle}`}
           >
             {option.label}
           </Link>
-        );
-      })}
+        ),
+      )}
     </div>
   );
 }

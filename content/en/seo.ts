@@ -1,18 +1,18 @@
 import type { SeoContent } from "@/types/content";
 
 export const seo: SeoContent = {
-  title: "Alfred Jia | Management Consulting & Digital Transformation",
+  title: "Alfred Jia | Consulting, Digital Transformation & SAP",
   description:
-    "UW–Madison Economics B.S. candidate and Data Science minor with consulting experience in SAP S/4HANA rollout, digital planning, PMO, group finance, manufacturing cost, and enterprise AI.",
+    "Alfred Jia — UW–Madison Economics B.S. candidate (Data Science minor). SAP program experience at Lenovo, TSI and Foshan Lighting across PMO governance, SAP FICO, a global rollout and enterprise AI prototyping. Available January 2027.",
   keywords: [
-    "Digital Transformation Consulting",
-    "Technology Consulting",
-    "SAP Consulting",
-    "ERP Consulting",
-    "SAP S/4HANA",
-    "PMO",
-    "Business Analyst",
     "Alfred Jia",
+    "Management consulting",
+    "Digital transformation",
+    "SAP consulting",
+    "SAP S/4HANA",
+    "SAP FICO",
+    "PMO",
+    "Enterprise AI",
   ],
-  ogImage: "/og.png",
+  ogImage: "/og.jpg",
 };
