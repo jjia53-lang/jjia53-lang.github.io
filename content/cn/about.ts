@@ -4,7 +4,7 @@ export const about: AboutContent = {
   eyebrow: "关于我",
   title: "经济学背景，在项目现场学会企业系统",
   paragraphs: [
-    "我在威斯康星大学麦迪逊分校读经济学、辅修数据科学。读书期间自学 SAP S/4HANA 的 FICO、MM、Group Reporting 与 MDG，并以 Freelance / Contract 身份参与了联想、技源和佛山照明的 SAP 项目。",
+    "我在威斯康星大学麦迪逊分校读经济学、辅修数据科学。读书期间自学 SAP S/4HANA 的 FICO、MM、Group Reporting 与 MDG，并以 Freelance / Contract 身份参与了联想、技源和佛山照明的 SAP 项目。现参与麦禾创的欧洲客户项目。",
     "我的位置通常在业务和系统之间：把财务、运营、税务和 IT 各自的规则，整理成大家能决策、能执行、能追踪的东西。",
   ],
   principlesTitle: "我的工作方式",
@@ -31,7 +31,7 @@ export const about: AboutContent = {
   ],
   facts: [
     { label: "求职方向", value: "管理咨询 · 数字化转型 · ERP / SAP 咨询 · 企业 AI 与数据分析" },
-    { label: "可入职", value: "2027 年 1 月，工作城市不限" },
+    { label: "工作地点", value: "工作城市不限" },
     { label: "语言", value: "中文（母语）· 英文（可用于跨国项目会议与文档）" },
   ],
 };

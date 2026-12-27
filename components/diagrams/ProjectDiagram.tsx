@@ -139,7 +139,7 @@ function FslFull({ l, tone }: P) {
       width: "lg:w-[18%]",
       node: (
         <Node title={l("out")} sub={l("outSub")} kind="strong" tone={tone} className="h-full">
-          <p className="mt-2 text-2xl font-semibold tabular">23</p>
+          <p className="mt-2 text-2xl font-semibold tabular">20</p>
         </Node>
       ),
     },
@@ -224,7 +224,7 @@ function FslCard({ l, tone }: P) {
         <li {...step(4)} className="relative grid grid-cols-[1rem_minmax(0,1fr)] gap-3">
           <span className="relative z-[1] mt-2 h-[0.875rem] w-[0.875rem] rounded-full bg-ink-cyan" />
           <span className={`flex items-baseline gap-2 rounded-[6px] border px-3 py-2 ${t.strong}`}>
-            <span className="text-xl font-semibold tabular">23</span>
+            <span className="text-xl font-semibold tabular">20</span>
             <span className="text-sm font-semibold">{l("out")}</span>
           </span>
         </li>

@@ -6,7 +6,7 @@ export const experience: ExperienceContent = {
   description: "Timeline summary. Open a company name for its case study; full contributions are on the experience page.",
   pageTitle: "Experience",
   pageDescription:
-    "Three SAP programs (freelance / contract) and a Siemens internship — context, my responsibilities, key work and scope.",
+    "A project for a European client at MHC, three SAP programs (freelance / contract) and a Siemens internship — context, my responsibilities, key work and scope.",
   viewAllLabel: "Full experience",
   viewAllHref: "/en/experience/",
   caseLinkLabel: "Read the case study",
@@ -14,12 +14,28 @@ export const experience: ExperienceContent = {
   contributionsLabel: "What I did",
   items: [
     {
+      id: "mhc",
+      organization: "MHC Information Technology (Shanghai) Co., Ltd.",
+      role: "Junior Consultant (Freelance)",
+      project: "Client project: a European client",
+      period: "Oct 2026 — Present",
+      summary:
+        "Client project: a European client.",
+      highlights: [
+        "P2P current state: Mapped the current Procure-to-Pay (P2P) process and summarized its pain points.",
+        "Master-data sampling: Prepared the sampling plan for material, supplier and purchase-price master data to set a data-quality baseline.",
+        "Access governance and segregation of duties (SoD): Contributed to the review of access governance and SoD, and summarized the issues found.",
+        "GDPR data compliance: Drafted the project's data handling plan to support GDPR preparation for Europe-to-China data transfers.",
+        "Pre-sales OTC discovery: Prepared the pre-sales Order-to-Cash (OTC) review, producing an issue list and a research framework.",
+      ],
+    },
+    {
       id: "eviden",
       organization: "Eviden (Atos Group), China",
       role: "Junior Consultant · PMO Assistant",
       employment: "Freelance / Contract",
       project: "Foshan Lighting SAP S/4HANA Upgrade & Digital Roadmap",
-      period: "Jun 2026 — Present",
+      period: "Jun 2026 — Sep 2026",
       location: "Foshan",
       summary:
         "During blueprint planning — a ~12-person consulting team working with seven client functions — I run PMO cadence and information governance and coordinate eight consultants directly.",
@@ -28,14 +44,14 @@ export const experience: ExperienceContent = {
       highlights: [
         "Clarified decision rights with a ROCI (Responsible–Owner–Consulted–Informed) matrix and maintained the Gantt plan plus issue, requirement and deliverable logs covering dependencies, deadlines and risks.",
         "Ran daily reviews and supported weekly program-director and biweekly client-management meetings, distilling progress, risks, pending decisions and next steps into executive materials.",
-        "Applied a TOGAF 4A lens to help classify blueprint requirements across business, data, application and technology domains for deduplication, review and traceability; the team consolidated 701 requirements into 23 priority scenarios.",
+        "Applied a TOGAF 4A lens to help classify blueprint requirements across business, data, application and technology domains for deduplication, review and traceability; the team consolidated 742 interview findings into 20 initiatives.",
         "Used Clean Core as a constraint while supporting analysis of core processes and MES / WMS / PLM integration needs.",
         "Researched Migration Cockpit, MDG DQM / Consolidation, Rule Mining and controlled text classification; wrote the project's AI-use SOP and built a local knowledge base to check terminology, meaning and speaker identification in meeting records.",
       ],
       evidence: [
         { value: "8", label: "Consultants coordinated" },
         { value: "7", label: "Client functions in parallel" },
-        { value: "701→23", label: "Requirements → scenarios (team)" },
+        { value: "742→20", label: "Interview findings → initiatives (team)" },
       ],
       tags: ["PMO", "ROCI", "TOGAF 4A", "Clean Core", "SAP S/4HANA", "MDG"],
       caseHref: "/en/projects/sap-s4hana/",

@@ -16,7 +16,6 @@ export type ProfileContent = {
   fullName: string;
   positioning: string;
   priorityDirections: string[];
-  earliestStartDate: string;
   locationPreference: string;
   contact: {
     email: string;
@@ -114,7 +113,7 @@ export type ExperienceItem = {
   location?: string;
   /** One sentence used on the homepage. */
   summary: string;
-  background: string;
+  background?: string;
   highlights: string[];
   evidence?: EvidenceStat[];
   tags?: string[];

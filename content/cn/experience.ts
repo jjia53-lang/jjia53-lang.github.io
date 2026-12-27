@@ -6,7 +6,7 @@ export const experience: ExperienceContent = {
   description: "时间线摘要。有案例的条目点进公司名可读案例；完整贡献见「查看完整经历」。",
   pageTitle: "经历",
   pageDescription:
-    "三个 SAP 项目（Freelance / Contract）与一段西门子实习：背景、本人职责、关键工作与范围数字。",
+    "麦禾创的欧洲客户项目、三个 SAP 项目（Freelance / Contract）与一段西门子实习：背景、本人职责、关键工作与范围数字。",
   viewAllLabel: "查看完整经历",
   viewAllHref: "/cn/experience/",
   caseLinkLabel: "阅读项目案例",
@@ -14,12 +14,28 @@ export const experience: ExperienceContent = {
   contributionsLabel: "我做了什么",
   items: [
     {
+      id: "mhc",
+      organization: "麦禾创信息科技（上海）有限公司",
+      role: "初级顾问（Freelance）",
+      project: "客户项目：欧洲客户",
+      period: "2026.10 — 至今",
+      summary:
+        "客户项目：欧洲客户。",
+      highlights: [
+        "P2P 现状梳理：梳理采购到付款（P2P）流程现状，归纳流程痛点。",
+        "主数据抽样方案：制定物料、供应商与采购价格主数据的抽样方案，用于建立数据质量基线。",
+        "权限治理与职责分离（SoD）：参与梳理权限治理与职责分离现状，汇总问题。",
+        "GDPR 数据合规：起草项目数据处理方案，支持欧洲至中国数据传输的 GDPR 合规准备。",
+        "售前 OTC 调研：在售前阶段准备订单到收款（OTC）调研，形成问题清单与调研框架。",
+      ],
+    },
+    {
       id: "eviden",
       organization: "源讯中国（艾维登 Eviden）",
       role: "初级咨询顾问 · PMO 助理",
       employment: "Freelance / Contract",
       project: "佛山照明 SAP S/4HANA 升级与数智化规划",
-      period: "2026.06 — 至今",
+      period: "2026.06 — 2026.09",
       location: "佛山",
       summary:
         "在约 12 人咨询团队、7 大客户职能并行的蓝图阶段，承担 PMO 节奏与信息治理，直接协调 8 名顾问。",
@@ -28,14 +44,14 @@ export const experience: ExperienceContent = {
       highlights: [
         "以 ROCI（Responsible–Owner–Consulted–Informed）矩阵明确决策权与责任边界，维护甘特图及 Issue、需求、交付物台账，覆盖依赖、期限与风险。",
         "组织每日复盘，支持周度项目总监汇报与双周客户管理层沟通，把进度、风险、待决事项与下一步提炼为管理层材料。",
-        "借鉴 TOGAF 4A，参与把蓝图需求按业务、数据、应用、技术四域归类，支持去重、评审与溯源；团队最终沉淀 701 条需求 → 23 项高价值场景。",
+        "借鉴 TOGAF 4A，参与把蓝图需求按业务、数据、应用、技术四域归类，支持去重、评审与溯源；团队最终沉淀 742 条访谈发现 → 20 项举措。",
         "以 Clean Core 为约束，支持梳理核心业务流程及 MES / WMS / PLM 集成需求。",
         "研究 Migration Cockpit、MDG DQM / Consolidation、Rule Mining 与受控文本分类，形成项目 AI 使用 SOP，并搭建本地知识库校验术语、语义及人员识别。",
       ],
       evidence: [
         { value: "8", label: "直接协调的顾问" },
         { value: "7", label: "并行协作的客户职能" },
-        { value: "701→23", label: "需求 → 场景（团队成果）" },
+        { value: "742→20", label: "访谈发现 → 举措（团队成果）" },
       ],
       tags: ["PMO", "ROCI", "TOGAF 4A", "Clean Core", "SAP S/4HANA", "MDG"],
       caseHref: "/cn/projects/sap-s4hana/",

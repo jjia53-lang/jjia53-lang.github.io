@@ -5,23 +5,22 @@ export const sapS4hanaCaseStudy: ProjectCaseStudy = {
   title: "Foshan Lighting SAP S/4HANA Upgrade & Digital Roadmap",
   kind: "client",
   kindLabel: "Client program · Team output",
-  status: "Ongoing",
   overview:
     "During blueprint planning — a ~12-person consulting team working in parallel with seven client functions — I run PMO cadence and information governance, turning changing requirements from many sources into one traceable, reviewable view.",
   snapshot: {
     problem: "Requirements from many teams used different wording and kept changing; review lacked one traceable, ranked input.",
     role: "PMO assistant: governance cadence, single log and version control; coordinated eight consultants directly.",
-    result: "The team narrowed 701 requirements to 23 priority scenarios; the view I maintained supported review and follow-up.",
+    result: "The team narrowed 742 interview findings to 20 initiatives; the view I maintained supported review and follow-up.",
   },
   facts: [
-    { label: "Timeline", value: "Jun 2026 — Present" },
+    { label: "Timeline", value: "Jun 2026 — Sep 2026" },
     { label: "My role", value: "Junior Consultant · PMO Assistant (freelance / contract via Eviden China)" },
     { label: "Team", value: "~12 consultants; I coordinate 8 directly" },
     { label: "Phase", value: "Blueprint planning" },
   ],
   statsTitle: "Scope numbers (requirement counts, not business benefits)",
   stats: [
-    { value: "701 → 23", label: "Blueprint requirements → priority scenarios", note: "Review scope as of 2026-08-27; team output" },
+    { value: "742 → 20", label: "Interview findings → initiatives", note: "Team output" },
     { value: "720", label: "Requirements in the V5 snapshot", note: "2026-07-31; counts change by version" },
     { value: "8", label: "Consultants coordinated directly" },
     { value: "7", label: "Client functions working in parallel" },
@@ -45,12 +44,12 @@ export const sapS4hanaCaseStudy: ProjectCaseStudy = {
       d4: "Technology",
       review: "Dedupe & review",
       reviewSub: "Importance × urgency",
-      out: "Priority scenarios",
+      out: "Initiatives",
       outSub: "Input to phased planning",
       snapshots: "Version snapshots",
       snap1: "07-31 · V5 · 720",
-      snap2: "08-27 · review scope · 701",
-      snap3: "23 priority scenarios",
+      snap2: "742 interview findings",
+      snap3: "20 initiatives",
       cadence: "Governance cadence",
       c1: "Daily review",
       c2: "Weekly · program director",
@@ -79,7 +78,7 @@ export const sapS4hanaCaseStudy: ProjectCaseStudy = {
       body:
         "PMO assistant. I own governance cadence, trackers and version control, and review materials, coordinating eight consultants directly and supporting workstream leads on requirement clarification and cross-domain alignment.",
       note:
-        "Boundary: I am not the final decision maker on business solutions. The 701 requirements and 23 scenarios are cumulative team output; scope and solution decisions are made by the client and workstream leads.",
+        "Boundary: I am not the final decision maker on business solutions. The 742 interview findings and 20 initiatives are cumulative team output; scope and solution decisions are made by the client and workstream leads.",
     },
     {
       id: "method",
@@ -117,13 +116,13 @@ export const sapS4hanaCaseStudy: ProjectCaseStudy = {
       id: "result",
       title: "Result",
       body:
-        "Before the August 27, 2026 blueprint review, the team deduplicated and classified 701 accumulated requirements into 23 priority scenarios as input to phased planning; the shared view I maintain tracks owners and deadlines for requirements, risks and actions. The program is ongoing — these numbers describe requirement scope, not go-live results or business benefits.",
+        "The team deduplicated and classified 742 interview findings into 20 initiatives as input to phased planning; the shared view I maintain tracks owners and deadlines for requirements, risks and actions. These numbers describe requirement scope, not go-live results or business benefits.",
     },
     {
       id: "reflection",
       title: "Reflection",
       items: [
-        "Requirement counts move with every version — 720 at the end of July, 701 in the late-August review scope. Any number I quote needs a date and a definition.",
+        "Requirement counts move with every version — 720 at the end of July. Any number I quote needs a date and a definition.",
         "PMO work is valuable when it makes “who owns it, by when, depending on whom” visible; structure on its own never replaces business judgment.",
       ],
     },

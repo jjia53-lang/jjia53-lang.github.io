@@ -90,7 +90,7 @@ export const skills: SkillsContent = {
           id: "tableau",
           name: "Tableau",
           level: "prototype",
-          evidence: "Three dashboards on ERP adoption and labour productivity in Europe (Overview / Country & Time / Size & Industry), using Eurostat public data.",
+          evidence: "Three dashboards on ERP adoption and labour productivity in Europe (Country & Time / Size & Industry / ERP and Productivity), using Eurostat public data.",
           links: [{ label: "Visualization", href: "/en/#tableau" }],
         },
         {

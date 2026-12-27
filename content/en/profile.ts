@@ -10,7 +10,6 @@ export const profile: ProfileContent = {
     "ERP / SAP consulting",
     "Enterprise AI & data analytics",
   ],
-  earliestStartDate: "January 2027",
   locationPreference: "Open to relocation",
   contact: {
     email: "950242alfred@gmail.com",

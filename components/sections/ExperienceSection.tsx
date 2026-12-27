@@ -142,11 +142,11 @@ function ExperienceDetail({ item, experience }: { item: ExperienceItem; experien
         </div>
       ) : null}
 
-      <div className="grid gap-6 pt-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
-        <div>
+      <div className={item.background ? "grid gap-6 pt-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10" : "pt-5"}>
+        {item.background ? <div>
           <h3 className="text-xs font-semibold text-foreground-muted">{experience.backgroundLabel}</h3>
           <p className="mt-1.5 text-sm leading-relaxed text-foreground-secondary">{item.background}</p>
-        </div>
+        </div> : null}
         <div>
           <h3 className="text-xs font-semibold text-foreground-muted">{experience.contributionsLabel}</h3>
           <ul className="mt-2 space-y-2.5">

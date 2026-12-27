@@ -5,8 +5,8 @@ export const hero: HeroContent = {
   displayName: "Alfred Jia",
   statement: "I turn scattered business requirements into system plans people can decide on and track.",
   summary:
-    "Economics B.S. at UW–Madison with a Data Science minor. I've worked on three SAP programs — Lenovo, TSI and Foshan Lighting — across PMO governance, FICO testing and a global rollout.",
-  availability: "Graduating Dec 2026 · Available Jan 2027 · Open to relocation",
+    "Economics B.S. at UW–Madison with a Data Science minor. I've worked on three SAP programs — Lenovo, TSI and Foshan Lighting — across PMO governance, FICO testing and a global rollout. I'm now on a project for a European client at MHC.",
+  availability: "Graduating Dec 2026 · Open to relocation",
   projectsCta: "View case studies",
   resumeCta: "Download resume (PDF)",
   emailCta: "Contact me",
@@ -25,8 +25,8 @@ export const hero: HeroContent = {
     },
     {
       id: "scope",
-      value: "701→23",
-      label: "Blueprint requirements → priority scenarios",
+      value: "742→20",
+      label: "Interview findings → initiatives",
       note: "Foshan Lighting, team output; I ran PMO governance",
     },
   ],

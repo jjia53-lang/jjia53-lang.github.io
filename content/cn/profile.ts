@@ -10,7 +10,6 @@ export const profile: ProfileContent = {
     "ERP / SAP 咨询",
     "企业 AI 与数据分析",
   ],
-  earliestStartDate: "2027 年 1 月",
   locationPreference: "工作城市不限",
   contact: {
     email: "950242alfred@gmail.com",

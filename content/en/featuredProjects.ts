@@ -15,11 +15,10 @@ export const featuredProjects: FeaturedProjectsContent = {
       title: "Foshan Lighting SAP S/4HANA Upgrade & Digital Roadmap",
       kind: "client",
       kindLabel: "Client program · Team output",
-      status: "Ongoing",
-      period: "Jun 2026 — Present",
+      period: "Jun 2026 — Sep 2026",
       role: "PMO assistant: cadence, trackers and review inputs",
       summary:
-        "Requirements kept shifting across many teams. With one shared log and TOGAF's four domains, I helped the team narrow 701 requirements to 23 priority scenarios.",
+        "Requirements kept shifting across many teams. With one shared log and TOGAF's four domains, I helped the team narrow 742 interview findings to 20 initiatives.",
       tags: ["PMO", "ROCI", "TOGAF 4A", "Clean Core"],
       diagram: "fsl-governance",
     },

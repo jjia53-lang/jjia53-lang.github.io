@@ -90,7 +90,7 @@ export const skills: SkillsContent = {
           id: "tableau",
           name: "Tableau",
           level: "prototype",
-          evidence: "欧洲 ERP 采用与劳动生产率三看板（Overview / Country & Time / Size & Industry），基于 Eurostat 公开数据。",
+          evidence: "欧洲 ERP 采用与劳动生产率三看板（Country & Time / Size & Industry / ERP and Productivity），基于 Eurostat 公开数据。",
           links: [{ label: "可视化展示", href: "/cn/#tableau" }],
         },
         {

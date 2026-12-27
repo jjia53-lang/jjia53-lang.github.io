@@ -5,8 +5,8 @@ export const hero: HeroContent = {
   displayName: "贾嘉 Alfred",
   statement: "把分散的业务需求，变成可决策、可追踪的系统方案。",
   summary:
-    "威斯康星大学麦迪逊分校经济学本科（辅修数据科学）。参与过联想、技源、佛山照明三个 SAP 项目，做 PMO 治理、FICO 测试与全球推广。",
-  availability: "2026 年 12 月毕业 · 2027 年 1 月可入职 · 工作城市不限",
+    "威斯康星大学麦迪逊分校经济学本科（辅修数据科学）。参与过联想、技源、佛山照明三个 SAP 项目，做 PMO 治理、FICO 测试与全球推广。现参与麦禾创的欧洲客户项目。",
+  availability: "2026 年 12 月毕业 · 工作城市不限",
   projectsCta: "查看项目案例",
   resumeCta: "下载简历 PDF",
   emailCta: "联系我",
@@ -25,8 +25,8 @@ export const hero: HeroContent = {
     },
     {
       id: "scope",
-      value: "701→23",
-      label: "蓝图需求 → 高价值场景",
+      value: "742→20",
+      label: "访谈发现 → 举措",
       note: "佛山照明，团队成果；我负责 PMO 治理",
     },
   ],

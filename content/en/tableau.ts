@@ -4,7 +4,7 @@ export const tableau: TableauContent = {
   eyebrow: "Visualization",
   title: "Tableau: ERP adoption and labour productivity in Europe",
   description:
-    "Three linked dashboards on Eurostat public data — ERP adoption across the EU27, time trends, and size / industry gaps. Trendlines show association, not causation.",
+    "Three linked dashboards and a five-point story on Eurostat public data: how ERP adoption varies across EU countries, firm sizes and industries, and how it relates to labour productivity. Association, not causation.",
   courseLabel: "EU27 · 2015–2025",
   toolsLabel: "Tableau Desktop · Eurostat",
   downloadLabel: "Download Tableau workbook (.twbx)",
@@ -16,43 +16,43 @@ export const tableau: TableauContent = {
   openImageLabel: "Open full image",
   dashboards: [
     {
-      id: "erp-overview",
-      title: "ERP Overview",
-      summary:
-        "Compare countries on ERP adoption vs labour productivity, then drill into size and industry for the selected country.",
-      highlights: [
-        "Scatter + trendline (association ≠ causation)",
-        "Country / year parameters",
-        "Selected country in blue; others grey",
-      ],
-      image: "/portfolio/tableau/erp-overview.png",
-      imageKind: "tableau-export",
-    },
-    {
       id: "country-time",
       title: "Country & Time Patterns",
       summary:
-        "Rank countries on ERP adoption for a given year, then follow one country from 2015–2025 against the EU27 backdrop.",
+        "In 2025, ERP adoption ranged from 22% of enterprises (Croatia) to 66% (Denmark); the EU27 median was 41.3%, up 5.7 pp since 2015.",
       highlights: [
-        "Country ranking bars",
-        "2015–2025 time series",
-        "Click a country to update the trend",
+        "Distance from the EU27 median, by country",
+        "2015–2025 path of a selected country",
+        "Click a bar or a line to select a country",
       ],
       image: "/portfolio/tableau/country-time-patterns.png",
-      imageKind: "data-preview",
+      imageKind: "tableau-export",
     },
     {
-      id: "size-industry",
+      id: "size-industry-differences",
       title: "Size & Industry Differences",
       summary:
-        "Compare the large–small ERP gap across countries, then explore size bands and industry structure for the selection.",
+        "Large firms adopt ERP at more than twice the rate of small firms: 88% vs 37% (EU medians, 2025).",
       highlights: [
-        "Large − small gap (pp)",
-        "Three size bands",
-        "Industry adoption bars",
+        "Small / medium / large firms, sorted by the large–small gap",
+        "Industry × country heatmap",
+        "Info & comms 58% vs Hotels & food 23%",
       ],
       image: "/portfolio/tableau/size-industry-differences.png",
-      imageKind: "data-preview",
+      imageKind: "tableau-export",
+    },
+    {
+      id: "erp-and-productivity",
+      title: "ERP and Productivity",
+      summary:
+        "Across all 27 countries the 2025 link is weak (r = 0.24); without Ireland and Luxembourg r = 0.57. Association, not causation.",
+      highlights: [
+        "Scatterplot by year, two outliers labeled",
+        "Pearson r in each of the six survey years",
+        "Without the outliers, r stays at 0.57–0.72",
+      ],
+      image: "/portfolio/tableau/erp-and-productivity.png",
+      imageKind: "tableau-export",
     },
   ],
 };

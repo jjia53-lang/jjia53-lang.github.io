@@ -4,7 +4,7 @@ export const about: AboutContent = {
   eyebrow: "About",
   title: "An economics student who learned enterprise systems on real projects",
   paragraphs: [
-    "I study Economics with a Data Science minor at UW–Madison. Along the way I taught myself SAP S/4HANA FICO, MM, Group Reporting and MDG, and joined SAP programs at Lenovo, TSI and Foshan Lighting as a freelance / contract consultant.",
+    "I study Economics with a Data Science minor at UW–Madison. Along the way I taught myself SAP S/4HANA FICO, MM, Group Reporting and MDG, and joined SAP programs at Lenovo, TSI and Foshan Lighting as a freelance / contract consultant. I'm now on a project for a European client at MHC.",
     "I usually sit between business and systems: taking the rules of finance, operations, tax and IT and turning them into something people can decide on, execute and track.",
   ],
   principlesTitle: "How I work",
@@ -31,7 +31,7 @@ export const about: AboutContent = {
   ],
   facts: [
     { label: "Looking for", value: "Management consulting · Digital transformation · ERP / SAP consulting · Enterprise AI & data analytics" },
-    { label: "Available", value: "January 2027, open to relocation" },
+    { label: "Location", value: "Open to relocation" },
     { label: "Languages", value: "Mandarin (native) · English (fluent for cross-border meetings and documentation)" },
   ],
 };

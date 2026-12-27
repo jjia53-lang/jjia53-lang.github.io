@@ -15,11 +15,10 @@ export const featuredProjects: FeaturedProjectsContent = {
       title: "佛山照明 SAP S/4HANA 升级与数智化规划",
       kind: "client",
       kindLabel: "客户项目 · 团队成果",
-      status: "进行中",
-      period: "2026.06 — 至今",
+      period: "2026.06 — 2026.09",
       role: "PMO 助理：治理节奏、台账与评审输入",
       summary:
-        "多团队需求持续变化。我用一套统一台账和 TOGAF 四域归类，支持团队把 701 条需求收敛为 23 项高价值场景。",
+        "多团队需求持续变化。我用一套统一台账和 TOGAF 四域归类，支持团队把 742 条访谈发现归并为 20 项举措。",
       tags: ["PMO", "ROCI", "TOGAF 4A", "Clean Core"],
       diagram: "fsl-governance",
     },

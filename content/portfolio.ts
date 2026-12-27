@@ -16,20 +16,20 @@ import type { PortfolioItem } from "@/types/content";
  */
 export const portfolioItems: PortfolioItem[] = [
   {
-    id: "tableau-erp-overview",
+    id: "tableau-erp-productivity",
     published: true,
     skillIds: ["tableau"],
     title: {
-      cn: "ERP Overview 看板",
-      en: "ERP Overview dashboard",
+      cn: "ERP and Productivity 看板",
+      en: "ERP and Productivity dashboard",
     },
     summary: {
-      cn: "欧盟 27 国 ERP 采用与劳动生产率散点图，联动规模与行业明细。",
-      en: "EU27 ERP adoption vs labour productivity, with size and industry drill-downs.",
+      cn: "欧盟 27 国 ERP 采用与劳动生产率散点图，以及各年相关系数。",
+      en: "EU27 ERP adoption vs labour productivity, with the correlation in each survey year.",
     },
     format: "Tableau · PNG",
-    href: "/portfolio/tableau/erp-overview.png",
-    image: "/portfolio/tableau/erp-overview.png",
+    href: "/portfolio/tableau/erp-and-productivity.png",
+    image: "/portfolio/tableau/erp-and-productivity.png",
   },
   {
     id: "tableau-country-time",
@@ -40,8 +40,8 @@ export const portfolioItems: PortfolioItem[] = [
       en: "Country & Time Patterns dashboard",
     },
     summary: {
-      cn: "各国 ERP 采用排序，并跟踪单国 2015–2025 走势。",
-      en: "Country ranking plus 2015–2025 trend for a selected EU member.",
+      cn: "各国与欧盟中位数的差距，并跟踪单国 2015–2025 走势。",
+      en: "Distance from the EU27 median plus 2015–2025 trend for a selected EU member.",
     },
     format: "Tableau · PNG",
     href: "/portfolio/tableau/country-time-patterns.png",
@@ -56,8 +56,8 @@ export const portfolioItems: PortfolioItem[] = [
       en: "Size & Industry Differences dashboard",
     },
     summary: {
-      cn: "大–小企业 ERP 采用差距，以及所选国家的规模与行业结构。",
-      en: "Large–small ERP gap with size-band and industry structure for the selection.",
+      cn: "各国大、中、小企业的 ERP 采用率，以及行业 × 国家热力表。",
+      en: "ERP adoption by firm size in each country, with an industry × country heatmap.",
     },
     format: "Tableau · PNG",
     href: "/portfolio/tableau/size-industry-differences.png",
